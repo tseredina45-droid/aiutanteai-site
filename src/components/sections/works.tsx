@@ -9,22 +9,22 @@ const TEXT = {
     title: 'Наши работы',
     dress: { title: 'Платье: от фото товара до видео', text: 'Создали модель, надели на неё платье и сделали ролик на набережной. Без студии, съёмки и поездки.' },
     trousers: { title: 'Брюки из каталога в готовом образе', text: 'Взяли обычное фото товара и собрали образ для соцсетей и карточки. Цвет и крой брюк сохранили.' },
-    cosmetics: { title: 'Концепт-ролик для косметики', text: 'На входе было одно фото румян. Придумали сюжет, создали героиню и собрали вертикальный ролик на 16 секунд.' },
-    cap: { dress: '1. Фото товара', sheet: '2. Модель', look: '3. Образ', video: '4. Видео', cosmetics: 'Ролик, 16 секунд', source: 'Фото товара', result: 'Готовый образ' },
+    clips: { title: 'Концепт-ролики для брендов', text: 'Для румян на входе было одно фото товара. Для парфюма придумали героя, пустыню и золотого льва. Сюжет, персонажи, монтаж и звук сделали без съёмок.' },
+    cap: { dress: '1. Фото товара', sheet: '2. Модель', look: '3. Образ', video: '4. Видео', cosmetics: 'Косметика, 16 секунд', perfume: 'Парфюм, 32 секунды', source: 'Фото товара', result: 'Готовый образ' },
   },
   it: {
     title: 'I nostri lavori',
     dress: { title: 'Abito: dalla foto prodotto al video', text: 'Abbiamo creato la modella, le abbiamo fatto indossare l’abito e realizzato un video sul lungomare. Senza studio, set o viaggi.' },
     trousers: { title: 'Pantaloni da catalogo in un look completo', text: 'Da una semplice foto prodotto a un look per social e scheda prodotto. Colore e taglio restano gli stessi.' },
-    cosmetics: { title: 'Video concept per cosmetici', text: 'Siamo partiti da una sola foto del blush: abbiamo ideato la storia, creato la protagonista e montato un video verticale di 16 secondi.' },
-    cap: { dress: '1. Foto prodotto', sheet: '2. Modella', look: '3. Look', video: '4. Video', cosmetics: 'Video, 16 secondi', source: 'Foto prodotto', result: 'Look finito' },
+    clips: { title: 'Video concept per brand', text: 'Per il blush siamo partiti da una sola foto. Per il profumo abbiamo ideato il protagonista, il deserto e il leone d’oro. Storia, personaggi, montaggio e audio senza riprese.' },
+    cap: { dress: '1. Foto prodotto', sheet: '2. Modella', look: '3. Look', video: '4. Video', cosmetics: 'Cosmetici, 16 secondi', perfume: 'Profumo, 32 secondi', source: 'Foto prodotto', result: 'Look finito' },
   },
   en: {
     title: 'Our work',
     dress: { title: 'Dress: from product photo to video', text: 'We created the model, dressed her and made a seafront video. No studio, shoot or travel.' },
     trousers: { title: 'Catalogue trousers in a finished look', text: 'From a plain product photo to a look for social media and product pages. Colour and cut stay the same.' },
-    cosmetics: { title: 'Cosmetics concept video', text: 'We started with a single blush photo, wrote the story, created the character and edited a 16-second vertical video.' },
-    cap: { dress: '1. Product photo', sheet: '2. Model', look: '3. Look', video: '4. Video', cosmetics: 'Video, 16 seconds', source: 'Product photo', result: 'Finished look' },
+    clips: { title: 'Concept videos for brands', text: 'For the blush we started with a single photo. For the perfume we invented the hero, the desert and the golden lion. Story, characters, editing and sound, with no filming.' },
+    cap: { dress: '1. Product photo', sheet: '2. Model', look: '3. Look', video: '4. Video', cosmetics: 'Cosmetics, 16 seconds', perfume: 'Perfume, 32 seconds', source: 'Product photo', result: 'Finished look' },
   },
 };
 
@@ -80,9 +80,12 @@ export function WorksSection() {
         <Clip name="dress-video" w={1280} h={720} caption={t.cap.video} />
       </div>
 
-      <div className="mt-12 pt-10 border-t border-slate-200 grid gap-6 md:grid-cols-[1fr_340px] md:gap-12 items-center">
-        <Title {...t.cosmetics} />
-        <Clip name="cosmetics-video" w={480} h={854} caption={t.cap.cosmetics} />
+      <div className="mt-12 pt-10 border-t border-slate-200 space-y-6">
+        <Title {...t.clips} />
+        <div className="grid gap-6 sm:grid-cols-2 max-w-3xl">
+          <Clip name="perfume-video" w={600} h={1066} caption={t.cap.perfume} />
+          <Clip name="cosmetics-video" w={480} h={854} caption={t.cap.cosmetics} />
+        </div>
       </div>
 
       <div className="mt-12 pt-10 border-t border-slate-200 space-y-6">
