@@ -2,7 +2,7 @@ import { TranslationSchema } from '../types';
 
 export const en: TranslationSchema = {
   common: {
-    getDemoBtn: 'GET FREE DEMO',
+    getDemoBtn: 'SEND REQUEST',
     consultationBtn: 'CONSULTATION',
     learnMoreBtn: 'LEARN MORE',
     seeSolutionsBtn: 'SEE SOLUTIONS',
@@ -12,7 +12,7 @@ export const en: TranslationSchema = {
     sending: 'SENDING DATA...',
     submitSuccess: 'Your request has been sent successfully! We will contact you shortly.',
     submitError: 'Failed to submit request. Please try again.',
-    submitBtn: 'GET ESTIMATE & DEMO IN 24 HOURS',
+    submitBtn: 'SEND REQUEST',
     badgeAiPlatform: 'AI PLATFORM FOR BUSINESS AUTOMATION',
     badgeSecure: 'Secure & GDPR Compliant',
     badgeProjects: '500+ projects launched',
@@ -28,7 +28,7 @@ export const en: TranslationSchema = {
     calculator: 'Calculator',
     privacy: 'Privacy Policy',
     consultation: 'Consultation Guide',
-    modalTitle: 'GET FREE DEMO',
+    modalTitle: 'SEND REQUEST',
     modalSubtitle: 'Leave your phone number — an AI specialist will reach out on WhatsApp or Telegram with a tailored estimate.',
   },
   footer: {
@@ -45,7 +45,7 @@ export const en: TranslationSchema = {
     privacyAgreeText: 'I agree to the terms of the',
     privacyLinkText: 'Privacy Policy (GDPR)',
     privacyError: 'You must agree to the privacy policy',
-    submitBtnText: 'GET ESTIMATE & DEMO IN 24 HOURS',
+    submitBtnText: 'SEND REQUEST',
     submittingText: 'SENDING DATA...',
     successMessage: 'Request sent successfully! We will get in touch shortly.',
     errorMessage: 'Could not send request. Please try again.',
@@ -53,8 +53,8 @@ export const en: TranslationSchema = {
   home: {
     hero: {
       badge: 'AIUTANTE AI • BUSINESS AUTOMATION',
-      titleBefore: 'Tailored AI solutions ',
-      titleAccent: 'built around your business rules',
+      titleBefore: 'AI sales assistants, ads, video and photo ',
+      titleAccent: 'for your business',
       descriptionBold: 'We take care of customer replies, advertising and content. ',
       descriptionText: 'Your dedicated expert supervises the AI and is always available.',
       btnConsultation: 'CONSULTATION',
@@ -66,9 +66,9 @@ export const en: TranslationSchema = {
       modalSubtitle: 'Leave your phone number — our expert will contact you on WhatsApp or Telegram with a personalized plan.',
     },
     niches: {
-      badge: 'PROVEN SCENARIOS',
-      title: 'Business Automation Examples by Aiutante AI',
-      subtitle: 'Tailored AI deployment workflows designed for your specific industry',
+      badge: 'INDUSTRIES',
+      title: 'Who we help',
+      subtitle: 'We adapt the solution to your industry',
       items: [
         {
           title: 'Stores, Boutiques & Showrooms',
@@ -104,7 +104,7 @@ export const en: TranslationSchema = {
     },
     services: {
       badge: '4 KEY PILLARS',
-      title: 'Turnkey Artificial Intelligence Modules',
+      title: 'How we can help',
       subtitle: 'Advertising, customer replies, photo and video',
       items: [
         {
@@ -188,7 +188,7 @@ export const en: TranslationSchema = {
     },
     cta: {
       badge: 'GET STARTED TODAY',
-      title: 'Ready to scale your sales with Artificial Intelligence?',
+      title: 'Tell us what you need',
       subtitle: 'Submit an inquiry — we will prepare a personalized media plan and demo access within 24 hours.',
     },
   },

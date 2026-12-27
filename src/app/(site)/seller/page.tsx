@@ -591,7 +591,7 @@ export default function SmartSellerLandingPage() {
                   {loc.calculator.avgCheckLabel} ({loc.calculator.currency}):
                 </label>
                 <span className="text-xl sm:text-2xl font-black text-[#3bd52b]">
-                  {loc.calculator.currency} {avgCheck.toLocaleString()}
+                  {loc.calculator.currency} {avgCheck.toLocaleString('ru-RU')}
                 </span>
               </div>
               <input
@@ -646,7 +646,7 @@ export default function SmartSellerLandingPage() {
               </div>
               <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
                 <p className="text-xs text-emerald-700 mb-1 font-medium">{loc.calculator.lostRevenueLabel}</p>
-                <p className="text-2xl sm:text-3xl font-black text-[#22c55e]">~{loc.calculator.currency} {lostRevenue.toLocaleString()}</p>
+                <p className="text-2xl sm:text-3xl font-black text-[#22c55e]">~{loc.calculator.currency} {lostRevenue.toLocaleString('ru-RU')}</p>
               </div>
             </div>
 

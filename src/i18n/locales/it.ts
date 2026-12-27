@@ -2,7 +2,7 @@ import { TranslationSchema } from '../types';
 
 export const it: TranslationSchema = {
   common: {
-    getDemoBtn: 'RICHIEDI DEMO GRATUITA',
+    getDemoBtn: 'INVIA RICHIESTA',
     consultationBtn: 'CONSULENZA',
     learnMoreBtn: 'SCOPRI DI PIÙ',
     seeSolutionsBtn: 'SCOPRI LE SOLUZIONI',
@@ -12,7 +12,7 @@ export const it: TranslationSchema = {
     sending: 'INVIO DATI IN CORSO...',
     submitSuccess: 'Richiesta inviata con successo! Ti contatteremo a breve.',
     submitError: 'Impossibile inviare la richiesta. Per favore riprova.',
-    submitBtn: 'RICEVI PREVENTIVO E DEMO IN 24 ORE',
+    submitBtn: 'INVIA RICHIESTA',
     badgeAiPlatform: 'PIATTAFORMA AI PER L’AUTOMAZIONE AZIENDALE',
     badgeSecure: 'Sicuro & GDPR Compliant',
     badgeProjects: '500+ progetti realizzati',
@@ -28,7 +28,7 @@ export const it: TranslationSchema = {
     calculator: 'Calcolatore',
     privacy: 'Privacy Policy',
     consultation: 'Guida alla consulenza',
-    modalTitle: 'RICHIEDI DEMO GRATUITA',
+    modalTitle: 'INVIA RICHIESTA',
     modalSubtitle: 'Lascia il tuo numero di telefono: un esperto ti contatterà su WhatsApp o Telegram per preparare una demo personalizzata.',
   },
   footer: {
@@ -45,7 +45,7 @@ export const it: TranslationSchema = {
     privacyAgreeText: 'Accetto i termini della',
     privacyLinkText: 'Privacy Policy (GDPR)',
     privacyError: 'È necessario accettare la privacy policy',
-    submitBtnText: 'RICEVI PREVENTIVO E DEMO IN 24 ORE',
+    submitBtnText: 'INVIA RICHIESTA',
     submittingText: 'INVIO DATI IN CORSO...',
     successMessage: 'Richiesta inviata con successo! Ti contatteremo a breve.',
     errorMessage: 'Impossibile inviare la richiesta. Per favore riprova.',
@@ -53,9 +53,9 @@ export const it: TranslationSchema = {
   home: {
     hero: {
       badge: 'AIUTANTE AI • AUTOMAZIONE AZIENDALE',
-      titleBefore: 'Soluzioni AI su misura ',
-      titleAccent: 'per il tuo business e le tue regole',
-      descriptionBold: 'Deleghiamo all’intelligenza artificiale il 90% del lavoro ripetitivo. ',
+      titleBefore: 'Assistenti AI, pubblicità, video e foto ',
+      titleAccent: 'per la tua attività',
+      descriptionBold: 'Ci occupiamo di risposte ai clienti, pubblicità e contenuti. ',
       descriptionText: 'Il tuo esperto dedicato supervisiona l’AI ed è sempre reperibile.',
       btnConsultation: 'CONSULENZA',
       btnSolutions: 'VEDI GLI ESEMPI',
@@ -66,9 +66,9 @@ export const it: TranslationSchema = {
       modalSubtitle: 'Lascia il tuo numero di telefono: ti ricontatteremo su WhatsApp o Telegram con un preventivo personalizzato.',
     },
     niches: {
-      badge: 'SCENARI DI SUCCESSO',
-      title: 'Esempi di automazione per il business Aiutante AI',
-      subtitle: 'Scenari di automazione AI pronti e testati per le esigenze specifiche del tuo settore',
+      badge: 'SETTORI',
+      title: 'Chi aiutiamo',
+      subtitle: 'Adattiamo la soluzione al tuo settore',
       items: [
         {
           title: 'Negozi, boutique e showroom',
@@ -104,7 +104,7 @@ export const it: TranslationSchema = {
     },
     services: {
       badge: '4 SOLUZIONI CHIAVE',
-      title: 'Moduli di intelligenza artificiale pronti all’uso',
+      title: 'Come possiamo aiutarti',
       subtitle: 'Pubblicità, risposte ai clienti, foto e video',
       items: [
         {
@@ -188,7 +188,7 @@ export const it: TranslationSchema = {
     },
     cta: {
       badge: 'INIZIA ORA',
-      title: 'Pronto a scalare le vendite con l’intelligenza artificiale?',
+      title: 'Raccontaci cosa ti serve',
       subtitle: 'Invia una richiesta: prepareremo una proposta e un accesso demo su misura entro 24 ore.',
     },
   },
