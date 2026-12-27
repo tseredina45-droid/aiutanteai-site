@@ -47,6 +47,12 @@ import { VideoProductionSection } from '@/components/sections/video-production-s
 import { useI18n } from '@/i18n';
 import { contentTranslations } from '@/i18n/locales/pages/content';
 
+const RU_PACKAGES = [
+  { name: 'Старт', volume: '12 постов', price: '25 000 ₽' },
+  { name: 'Стандарт', volume: '25 постов', price: '45 000 ₽' },
+  { name: 'Стандарт + видео', volume: '25 постов и 4 рилса', price: '65 000 ₽' },
+];
+
 export default function ContentFactoryLandingPage() {
   const { language } = useI18n();
   const loc = contentTranslations[language] || contentTranslations.ru;
@@ -356,7 +362,38 @@ export default function ContentFactoryLandingPage() {
         </div>
       </section>
 
-      {/* 5. КАЛЬКУЛЯТОР ЭКОНОМИИ */}
+      {/* 5. ПАКЕТЫ (русская версия) / КАЛЬКУЛЯТОР (остальные языки) */}
+      {language === 'ru' ? (
+        <section id="calculator" className="w-full bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 md:p-12 shadow-sm scroll-mt-24">
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center mb-10">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#03103b]">Пакеты и цены</h2>
+              <p className="text-sm sm:text-base text-muted-foreground mt-2">
+                В каждый пакет входят тексты, картинки и один круг правок.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {RU_PACKAGES.map((pack) => (
+                <div key={pack.name} className="flex flex-col p-6 rounded-2xl border border-slate-200 bg-white">
+                  <h3 className="text-lg font-black text-[#03103b]">{pack.name}</h3>
+                  <p className="text-sm text-slate-600 mt-1">{pack.volume}</p>
+                  <p className="text-3xl font-black text-[#0158c7] mt-5 whitespace-nowrap">{pack.price}</p>
+                  <p className="text-sm text-slate-600 mt-1 mb-6">в месяц</p>
+                  <button
+                    onClick={() => openOrderModal(`Пакет «${pack.name}»`)}
+                    className="mt-auto w-full min-h-[48px] rounded-xl bg-[#0158c7] hover:bg-[#03103b] text-white font-bold text-sm transition-colors cursor-pointer"
+                  >
+                    Выбрать пакет
+                  </button>
+                </div>
+              ))}
+            </div>
+            <p className="text-sm text-slate-600 text-center mt-6">
+              Съемка, рекламный бюджет и ответы на комментарии оплачиваются отдельно.
+            </p>
+          </div>
+        </section>
+      ) : (
       <section id="calculator" className="w-full bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 md:p-12 shadow-sm scroll-mt-24">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-10">
@@ -378,7 +415,7 @@ export default function ContentFactoryLandingPage() {
                   {loc.calculator.postsCountLabel}
                 </label>
                 <span className="text-base font-black text-[#0171fe] bg-blue-50 px-3 py-1 rounded-lg">
-                  {postsCount} {language === 'ru' ? 'постов' : language === 'it' ? 'post' : 'posts'}
+                  {postsCount} {language === 'it' ? 'post' : 'posts'}
                 </span>
               </div>
               <input
@@ -395,7 +432,7 @@ export default function ContentFactoryLandingPage() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-200 text-center">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
                 <div className="text-xs text-muted-foreground">{loc.calculator.agencyCostLabel}</div>
-                <div className="text-xl font-black text-[#0171fe] mt-1">€ {agencyCost} / {language === 'ru' ? 'мес' : language === 'it' ? 'mese' : 'mo'}</div>
+                <div className="text-xl font-black text-[#0171fe] mt-1">€ {agencyCost} / {language === 'it' ? 'mese' : 'mo'}</div>
               </div>
               <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
                 <div className="text-xs text-emerald-800">{loc.calculator.monthlySavingsLabel}</div>
@@ -403,7 +440,7 @@ export default function ContentFactoryLandingPage() {
               </div>
               <div className="p-4 rounded-xl bg-blue-50 border border-blue-200">
                 <div className="text-xs text-accent-blue">{loc.calculator.savedHoursLabel}</div>
-                <div className="text-xl font-black text-[#0171fe] mt-1">{savedHours} {language === 'ru' ? 'часов' : language === 'it' ? 'ore' : 'hours'}</div>
+                <div className="text-xl font-black text-[#0171fe] mt-1">{savedHours} {language === 'it' ? 'ore' : 'hours'}</div>
               </div>
             </div>
 
@@ -416,6 +453,7 @@ export default function ContentFactoryLandingPage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* 6. FAQ */}
       <section className="w-full bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 md:p-12 shadow-sm">
@@ -475,7 +513,7 @@ export default function ContentFactoryLandingPage() {
           <p className="text-xs text-muted-foreground text-center mb-4">
             {loc.modal.subtitle}
           </p>
-          <ContactForm onSuccess={() => setIsModalOpen(false)} />
+          <ContactForm topic={modalTitle} onSuccess={() => setIsModalOpen(false)} />
         </DialogContent>
       </Dialog>
     </div>

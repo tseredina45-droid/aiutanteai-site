@@ -12,9 +12,11 @@ import { useI18n } from '@/i18n';
 interface ContactFormProps {
   onSuccess?: () => void;
   className?: string;
+  /** Что выбрал клиент: попадает в текст заявки */
+  topic?: string;
 }
 
-export function ContactForm({ onSuccess, className }: ContactFormProps) {
+export function ContactForm({ onSuccess, className, topic }: ContactFormProps) {
   const { t } = useI18n();
   const [serverStatus, setServerStatus] = React.useState<{
     success?: boolean;
@@ -43,6 +45,7 @@ export function ContactForm({ onSuccess, className }: ContactFormProps) {
     const formData = new FormData();
     formData.append('phone', data.phone);
     formData.append('agreeToPolicy', String(data.agreeToPolicy));
+    if (topic) formData.append('message', topic);
     if (data.website) formData.append('website', data.website);
 
     try {
