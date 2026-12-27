@@ -8,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return constructMetadata({
     title: 'Лидогенерация и контекстная реклама под ключ | Яндекс Директ, Google Ads, Карты | Aiutante',
     description:
-      'Привлечение платежеспособных клиентов для бизнеса: контекстная реклама в поиске (Яндекс Директ, Google Ads), продвижение на Яндекс Картах и в Google Business Profile с гарантией окупаемости до 4x.',
+      'Привлечение платежеспособных клиентов для бизнеса: контекстная реклама в поиске (Яндекс Директ, Google Ads), продвижение на Яндекс Картах и в Google Business Profile.',
     path: '/traffic',
     image: '/images/service_traffic_google.webp',
     keywords: [
@@ -43,7 +43,7 @@ export default function TrafficLayout({
     path: '/traffic',
     serviceType: 'Search Engine Advertising & Local Lead Generation Agency',
     image: '/images/service_traffic_google.webp',
-    offerDescription: 'Бесплатный аудит текущей рекламы и прогноз окупаемости за 24 часа',
+    offerDescription: 'Бесплатный аудит текущей рекламы',
   });
 
   const faqSchema = getFaqSchema(trafficTranslations.ru.faq.items);
