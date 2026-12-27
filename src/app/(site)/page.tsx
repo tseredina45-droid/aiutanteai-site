@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { HeroSection } from '@/components/sections/hero';
 import { BusinessNichesSection } from '@/components/sections/business-niches';
 import { ServicesSection } from '@/components/sections/services';
+import { WorksSection } from '@/components/sections/works';
 import { VideoProductionSection } from '@/components/sections/video-production-section';
 import { FaqSection } from '@/components/sections/faq-section';
 import { ContactCtaSection } from '@/components/sections/contact-cta';
@@ -48,6 +49,9 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto w-full px-3 sm:px-6 lg:px-8 flex flex-col gap-6 sm:gap-12 md:gap-14">
           {/* 3. 4 ключевых решения агентства */}
           <ServicesSection />
+
+          {/* Примеры работ */}
+          <WorksSection />
 
           {/* 4. Создание видео и квиз-калькулятор стоимости */}
           <VideoProductionSection />
