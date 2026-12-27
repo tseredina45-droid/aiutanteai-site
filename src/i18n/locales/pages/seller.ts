@@ -177,7 +177,7 @@ export const sellerTranslations: Record<LanguageCode, SellerLocaleData> = {
       title: 'Почему клиенты уходят без покупки, даже если у вас отличный продукт?',
       subtitle: 'Вы зависите от человеческого фактора. Пока менеджер занят или отдыхает — горячие клиенты уходят к конкурентам.',
       conclusion: 'Люди устают, отвлекаются и ошибаются.',
-      conclusionAccent: 'Умная система работает безупречно 24/7!',
+      conclusionAccent: 'ИИ-помощник на связи 24/7.',
       items: [
         {
           badge: 'Задержки',
@@ -621,7 +621,7 @@ export const sellerTranslations: Record<LanguageCode, SellerLocaleData> = {
       title: 'Tutti i canali di comunicazione in un unico sistema',
       subtitle: 'Colleghiamo il tuo assistente AI a tutti i canali usati dai tuoi clienti',
       items: [
-        { name: 'WhatsApp Business', desc: 'Il canale con la più alta conversione per vendite dirette e assistenza rapida.', tag: 'Top Europa' },
+        { name: 'WhatsApp Business', desc: 'Il canale con la più alta conversione per vendite dirette e assistenza rapida.', tag: 'Messenger' },
         { name: 'Telegram', desc: 'Notifiche istantanee, canali e chat dirette con i clienti più tecnologici.', tag: 'Alto valore' },
         { name: 'Instagram Direct & FB', desc: 'Risposte automatiche ai commenti sotto i post, reazioni alle Stories e messaggi Direct.', tag: 'Social Media' },
         { name: 'Widget Web Interattivo', desc: 'Chat live sul tuo sito che accoglie i visitatori e li trasforma in contatti caldi.', tag: 'Sul sito' },
@@ -695,7 +695,7 @@ export const sellerTranslations: Record<LanguageCode, SellerLocaleData> = {
       title: 'Why do high-intent customers leave without buying even with great products?',
       subtitle: 'You are vulnerable to human factors. When staff is busy, offline, or off-duty, hot leads turn to competitors.',
       conclusion: 'Humans get tired, distracted, and overwhelmed.',
-      conclusionAccent: 'Our AI sales engine operates flawlessly 24/7!',
+      conclusionAccent: 'Our AI sales engine is available 24/7!',
       items: [
         {
           badge: 'Delays',

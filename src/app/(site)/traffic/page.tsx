@@ -202,7 +202,7 @@ export default function TrafficLandingPage() {
                     {language === 'it' ? 'Scalabilità' : language === 'en' ? 'Scaling' : 'Масштабирование'}
                   </span>
                 </div>
-                <h3 className="text-base font-bold text-[#03103b]">{language === 'it' ? 'Massimizzazione del ROI' : language === 'en' ? 'ROI Maximization' : 'Масштабирование лучших связок'}</h3>
+                <h3 className="text-base font-bold text-[#03103b]">{language === 'it' ? 'Potenziamo ciò che funziona' : language === 'en' ? 'Scaling what works' : 'Масштабирование лучших связок'}</h3>
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   {language === 'it' ? 'Concentriamo il budget sui canali con il massimo ritorno economico, collegando l’assistente venditore AI.' : language === 'en' ? 'We channel the budget into the highest-yield sources while connecting our 24/7 AI seller.' : 'Направляем основной бюджет в самые конверсионные каналы и подключаем AI-продавца для мгновенной обработки лидов.'}
                 </p>

@@ -512,7 +512,7 @@ export default function TryOnLandingPage() {
                     1 800 – 3 500 € / 150 000+ ₽
                   </td>
                   <td className="py-4 px-4 font-bold text-[#3bd52b] bg-blue-50/40">
-                    {language === 'it' ? 'Fino a 5 volte più conveniente' : language === 'en' ? 'Up to 5x more affordable' : 'В 4–6 раз выгоднее студии'}
+                    {language === 'it' ? 'Senza affitto dello studio e troupe' : language === 'en' ? 'No studio rental or crew' : 'Без аренды студии и съемочной группы'}
                   </td>
                 </tr>
                 <tr>
@@ -590,26 +590,26 @@ export default function TryOnLandingPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
             <div className="p-5 rounded-2xl border border-slate-200 bg-white space-y-2">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#0171fe]">Маркетплейсы</div>
+              <div className="text-xs font-bold uppercase tracking-wider text-[#0171fe]">{language === 'it' ? 'Marketplace' : language === 'en' ? 'Marketplaces' : 'Маркетплейсы'}</div>
               <div className="text-base font-bold text-[#03103b]">Wildberries, Ozon, Lamoda, Amazon</div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Соответствие строгим правилам маркетплейсов: нейтральный студийный или премиальный фон, четкие швы, правильное соотношение 3:4.
+                {language === 'it' ? 'Sfondo neutro da studio, cuciture nitide e formato 3:4 secondo le regole dei marketplace.' : language === 'en' ? 'Neutral studio background, clear seams and 3:4 format to match marketplace rules.' : 'Соответствие строгим правилам маркетплейсов: нейтральный студийный или премиальный фон, четкие швы, правильное соотношение 3:4.'}
               </p>
             </div>
 
             <div className="p-5 rounded-2xl border border-slate-200 bg-white space-y-2">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#0171fe]">Интернет-магазины</div>
+              <div className="text-xs font-bold uppercase tracking-wider text-[#0171fe]">{language === 'it' ? 'Negozi online' : language === 'en' ? 'Online stores' : 'Интернет-магазины'}</div>
               <div className="text-base font-bold text-[#03103b]">Tilda, Shopify, InSales, WooCommerce</div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Бесшовная вставка в каталоги и карточки товаров. Покупательницы видят реальную посадку одежды на фигуре.
+                {language === 'it' ? 'Foto pronte per cataloghi e schede prodotto: le clienti vedono come veste il capo.' : language === 'en' ? 'Photos ready for catalogs and product pages: customers see how the item fits.' : 'Готовые фото для каталогов и карточек товаров. Покупательницы видят реальную посадку одежды на фигуре.'}
               </p>
             </div>
 
             <div className="p-5 rounded-2xl border border-slate-200 bg-white space-y-2">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#0171fe]">Соцсети и мессенджеры</div>
+              <div className="text-xs font-bold uppercase tracking-wider text-[#0171fe]">{language === 'it' ? 'Social e messenger' : language === 'en' ? 'Social and messengers' : 'Соцсети и мессенджеры'}</div>
               <div className="text-base font-bold text-[#03103b]">WhatsApp, Telegram, VK, Instagram</div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Форматы 9:16 и 4:5 для постов и историй. Готовые динамичные видео проходки модели для вирусного охвата в Reels и Shorts.
+                {language === 'it' ? 'Formati 9:16 e 4:5 per post e storie, più video brevi per Reels e Shorts.' : language === 'en' ? '9:16 and 4:5 formats for posts and stories, plus short videos for Reels and Shorts.' : 'Форматы 9:16 и 4:5 для постов и историй. Готовые динамичные видео проходки модели для Reels и Shorts.'}
               </p>
             </div>
           </div>

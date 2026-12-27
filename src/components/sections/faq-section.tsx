@@ -38,12 +38,12 @@ export function FaqSection() {
         {
           question: 'In quanto tempo si ripaga l’investimento in Aiutante AI?',
           answer:
-            'Intercettando le richieste notturne, nei weekend e durante le ore di punta, la maggior parte dei nostri clienti recupera l’investimento nei primi 3–14 giorni di attività.',
+            'Dipende dal numero di richieste, dallo scontrino medio e da quante richieste restano oggi senza risposta. Lo calcoliamo sui tuoi numeri durante la consulenza.',
         },
         {
           question: 'Come posso iniziare e richiedere una prova gratuita?',
           answer:
-            'Invia una richiesta sul sito. Ti contatteremo per raccogliere i dati e forniremo un bot dimostrativo o la prova virtuale di 3 capi entro 24 ore.',
+            'Invia una richiesta sul sito. Ti contatteremo per raccogliere i dati e forniremo un bot dimostrativo o la prova virtuale di 1 capo entro 24 ore.',
         },
       ];
     }
@@ -72,7 +72,7 @@ export function FaqSection() {
         {
           question: 'How quickly does the Aiutante AI investment pay off?',
           answer:
-            'By capturing inbound leads outside working hours (evenings, nights, and weekends), most businesses achieve full ROI within their first 3–14 days.',
+            'It depends on the number of inquiries, your average order and how many inquiries currently go unanswered. We calculate it with your numbers during the consultation.',
         },
         {
           question: 'How do I start and get a free trial?',
@@ -105,12 +105,12 @@ export function FaqSection() {
       {
         question: 'Как быстро окупается внедрение решений Aiutante AI?',
         answer:
-          'Благодаря перехвату входящих заявок в нерабочие часы (вечером, ночью и в выходные), большинство компаний окупают стоимость внедрения уже в первые 3–14 дней работы.',
+          'Зависит от числа обращений, среднего чека и того, сколько заявок сейчас остается без ответа. На консультации посчитаем это на ваших цифрах.',
       },
       {
         question: 'Как начать работу и получить бесплатный тест?',
         answer:
-          'Оставьте заявку на сайте. Мы свяжемся с вами, соберем первичные данные и в течение 24 часов предоставим работающего демо-бота или примерку 3 вещей из вашего ассортимента бесплатно.',
+          'Оставьте заявку на сайте. Мы свяжемся с вами, соберем первичные данные и в течение 24 часов предоставим работающего демо-бота или примерку 1 вещи из вашего ассортимента бесплатно.',
       },
     ];
   }, [language]);

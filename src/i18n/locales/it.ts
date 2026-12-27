@@ -242,7 +242,7 @@ export const it: TranslationSchema = {
       },
       maps: {
         title: 'Maps & Local Business',
-        desc: 'TOP su Google Maps e navigatori per attirare clienti nelle vicinanze.',
+        desc: 'Google Maps e navigatori per i clienti nelle vicinanze.',
       },
       search: {
         title: 'Ricerca Google Ads',

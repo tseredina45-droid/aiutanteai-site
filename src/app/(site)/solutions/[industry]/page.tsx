@@ -234,7 +234,7 @@ export default async function SolutionDetailPage({
               Точки потерь выручки
             </span>
             <h2 className="mt-3 text-3xl sm:text-4xl font-black text-[#03103b] tracking-tight">
-              Где ваш бизнес теряет до 40% продаж прямо сейчас
+              Где бизнес чаще всего теряет клиентов
             </h2>
             <p className="mt-4 text-base text-slate-600">
               Типовые проблемы человеческого фактора и медленной реакции на входящий поток клиентов
@@ -257,14 +257,6 @@ export default async function SolutionDetailPage({
                   <p className="mt-3 text-sm text-slate-600 leading-relaxed font-normal">
                     {pain.description}
                   </p>
-                </div>
-                <div className="mt-6 pt-4 border-t border-slate-100">
-                  <span className="text-xs font-black uppercase tracking-wider text-red-600 block">
-                    Ущерб бизнесу:
-                  </span>
-                  <span className="text-xs font-bold text-slate-700 mt-1 block">
-                    {pain.financialLoss}
-                  </span>
                 </div>
               </div>
             ))}
@@ -413,7 +405,7 @@ export default async function SolutionDetailPage({
             Подключите AI-продавца для {solution.badge}
           </h2>
           <p className="mt-3 text-sm text-slate-600 mb-8">
-            Оставьте номер телефона. Мы пришлем живое демо работы бота под вашу нишу в мессенджер в течение 10 минут.
+            Оставьте номер телефона. Мы пришлем живое демо работы бота под вашу нишу в мессенджер.
           </p>
 
           <div className="bg-white rounded-3xl border-2 border-slate-200 p-8 shadow-xl text-left">

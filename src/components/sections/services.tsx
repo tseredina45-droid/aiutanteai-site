@@ -41,11 +41,11 @@ export function ServicesSection() {
           num: '02',
           badge: 'Traffico Mirato & Siti Veloci',
           title: 'Campagne Google Ads & Google Maps + Siti Rapidi',
-          desc: 'Posizionamento in cima alle ricerche per le parole chiave più calde. Sviluppo di landing page ad altissima conversione con caricamento in 0.8 sec, chiamate dirette in 1 clic e tracciamento ROAS.',
+          desc: 'Configuriamo la pubblicità su ricerca e mappe. Creiamo siti veloci con pulsante di chiamata e statistiche chiare sulle richieste.',
           bullets: [
             'Pubblicità su Google Search e Google Maps',
-            'Caricamento del sito in 0.8 secondi anche con connessione debole',
-            'Selezione mirata di parole chiave con massimo tasso di conversione',
+            'Sito veloce e comodo da smartphone',
+            'Parole chiave scelte per il tuo servizio',
           ],
           href: '/traffic',
           image: '/images/service_traffic_google.webp',
@@ -58,7 +58,7 @@ export function ServicesSection() {
           desc: 'Contenuti fotografici e video su misura per il tuo brand senza costi di troupe o tentativi amatoriali. Foto di piatti reali, interni e avatar parlanti AI con montaggio virale per un mese intero.',
           bullets: [
             'Contenuti personalizzati per vendere invece di immagini stock astratte',
-            'Risparmio da € 1.500/mese rispetto a uno studio di produzione tradizionale',
+            'Più formati pronti da un solo set di foto',
             'Avatar fotorealistici con pronuncia madrelingua perfetta (EN, IT, DE, FR)',
           ],
           href: '/content',
@@ -101,9 +101,9 @@ export function ServicesSection() {
           num: '02',
           badge: 'High-Intent Traffic & Fast Sites',
           title: 'Google Ads & Google Maps + High-Speed Websites',
-          desc: 'Top positions on Google search for commercial high-intent keywords. High-converting landing pages loading in 0.8s with 1-click calls and transparent ROAS analytics.',
+          desc: 'We set up search and maps advertising and build fast websites with a call button and clear lead analytics.',
           bullets: [
-            'Top ranking in Google Search and Google Maps outperforming competitors',
+            'Advertising on Google Search and Google Maps',
             'Blazing fast 0.8-second load speed even on weak mobile connections',
             'Precision targeting for maximum return on ad spend',
           ],
@@ -118,7 +118,7 @@ export function ServicesSection() {
           desc: 'Bespoke visual content created for your business goals without expensive camera crews or failed DIY attempts. Studio-grade food photos, interior showcases, and AI talking avatars a month in advance.',
           bullets: [
             'Tailored assets that drive bookings instead of generic stock imagery',
-            'Save $1,800+/month compared to traditional video production studios',
+            'Several ready formats from one set of photos',
             'Photorealistic multilingual talking avatars with native pronunciation',
           ],
           href: '/content',
@@ -177,7 +177,7 @@ export function ServicesSection() {
         desc: 'Индивидуальный контент под конкретные цели вашего бизнеса без фотографов и без слива времени и денег на самостоятельные генерации. Продающие фото реальных блюд и интерьеров, цифровые AI-ведущие и трендовый монтаж на месяц вперед.',
         bullets: [
           'Индивидуальный контент под цели бизнеса вместо абстрактных картинок',
-          'Экономия от € 1 500/мес на услугах продакшн-студий',
+          'Несколько готовых форматов из одного набора фото',
           'Фотореалистичные аватары Talking Heads на RU, EN, IT, DE',
         ],
         href: '/content',

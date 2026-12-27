@@ -113,7 +113,7 @@ export const trafficTranslations: Record<LanguageCode, TrafficLocaleData> = {
       {
         id: 'search',
         name: 'Поиск: Яндекс Директ & Google Ads',
-        shortDesc: 'Показ рекламы в топ-3 выдачи в момент, когда клиент уже ищет решение',
+        shortDesc: 'Показ рекламы в момент, когда клиент уже ищет решение',
         badge: 'Горячий спрос',
         platforms: ['Яндекс Директ', 'Google Ads', 'Поисковые партнеры'],
         forWhom: 'Срочные услуги, аренда, рестораны, клиники, B2B с явным спросом',
@@ -268,7 +268,7 @@ export const trafficTranslations: Record<LanguageCode, TrafficLocaleData> = {
         { q: 'Какой минимальный бюджет нужен для старта?', a: 'Для локального бизнеса рекомендуемый тестовый бюджет начинается от 400–600 € в месяц. Это позволяет получить статистически значимый объем заявок за первые 10–14 дней.' },
         { q: 'Как быстро пойдут первые заявки после запуска?', a: 'В поисковой рекламе (Google/Яндекс) и мессенджерах первые обращения начинают поступать в течение 24–48 часов с момента прохождения модерации.' },
         { q: 'Как контролируется качество и стоимость лида (CPL)?', a: 'Мы настраиваем сквозную аналитику, UTM-метки и коллтрекинг. Вы видите точную стоимость каждого звонка и заявки в личном кабинете.' },
-        { q: 'Нужен ли мне новый сайт для запуска трафика?', a: 'Мы проводим аудит текущего сайта. При необходимости бесплатно адаптируем скоростной продающий мобильный лендинг с конверсией от 15%.' },
+        { q: 'Нужен ли мне новый сайт для запуска трафика?', a: 'Мы проводим аудит текущего сайта. При необходимости бесплатно адаптируем лендинг под телефон.' },
       ],
     },
     cta: {
@@ -296,7 +296,7 @@ export const trafficTranslations: Record<LanguageCode, TrafficLocaleData> = {
       },
       maps: {
         title: 'Maps & Local Business',
-        desc: 'TOP su Google Maps e navigatori per attirare clienti nelle vicinanze.',
+        desc: 'Google Maps e navigatori per i clienti nelle vicinanze.',
       },
       search: {
         title: 'Ricerca Google Ads',
@@ -470,7 +470,7 @@ export const trafficTranslations: Record<LanguageCode, TrafficLocaleData> = {
         { q: 'Qual è il budget minimo per iniziare?', a: 'Per un’attività locale consigliamo un budget di test a partire da 400–600 € al mese. Questo consente di raccogliere dati statisticamente rilevanti e generare i primi clienti nei primi 10–14 giorni.' },
         { q: 'Dopo quanto tempo arrivano i primi contatti?', a: 'Con Google Ads Search e campagne direct-to-WhatsApp, i primi contatti arrivano generalmente entro 24–48 ore dall’approvazione degli annunci.' },
         { q: 'Come viene monitorato il costo per contatto (CPL)?', a: 'Installiamo tracciamenti avanzati (Google Tag Manager, UTM, eventi di conversione). Nel vostro cruscotto vedrete esattamente il costo di ogni singola chiamata e messaggio.' },
-        { q: 'È necessario rifare il sito web per fare pubblicità?', a: 'Eseguiamo un audit gratuito del sito attuale. Se necessario, forniamo una landing page ottimizzata per smartphone ad altissima velocità e con conversione superiore al 15%.' },
+        { q: 'È necessario rifare il sito web per fare pubblicità?', a: 'Eseguiamo un audit gratuito del sito attuale. Se necessario, forniamo una landing page ottimizzata per smartphone.' },
       ],
     },
     cta: {
@@ -488,7 +488,7 @@ export const trafficTranslations: Record<LanguageCode, TrafficLocaleData> = {
     badge: 'GOOGLE ADS • MAPS • BANNERS • YOUTUBE • SMART TV • SOCIAL',
     title: 'We design and launch high-performing ad campaigns ',
     titleAccent: 'tailored to your business and budget',
-    subtitle: 'No wasted ad spend. We analyze your niche, geography, and target audience to deploy the highest ROI channels: Google Ads, Google Business Profile, Google Maps, YouTube, Smart TV, and direct-to-chat social ads across WhatsApp and Instagram.',
+    subtitle: 'We analyze your niche, geography, and target audience to deploy the right channels: Google Ads, Google Business Profile, Google Maps, YouTube, Smart TV, and direct-to-chat social ads across WhatsApp and Instagram.',
     btnSelect: 'CHOOSE AD CHANNELS',
     btnCalculate: 'GET MEDIA PLAN & ESTIMATE',
     benefits: {
@@ -517,7 +517,7 @@ export const trafficTranslations: Record<LanguageCode, TrafficLocaleData> = {
       {
         id: 'search',
         name: 'Search: Google Ads (Search & Shopping)',
-        shortDesc: 'Place your business at the very top when prospective buyers actively search for your service',
+        shortDesc: 'Show your ad when buyers are searching for your service',
         badge: 'High Intent',
         platforms: ['Google Ads', 'Google Shopping', 'Search Partner Network'],
         forWhom: 'Urgent services, rentals, restaurants, medical clinics, high-demand B2B',
@@ -672,7 +672,7 @@ export const trafficTranslations: Record<LanguageCode, TrafficLocaleData> = {
         { q: 'What is the minimum recommended testing budget?', a: 'For local businesses, we suggest a monthly test budget starting at 400–600 €. This delivers statistically significant lead volume over the first 10–14 days.' },
         { q: 'How quickly do we start receiving leads after launch?', a: 'With Google Search and Click-to-WhatsApp social campaigns, the first customer inquiries typically arrive within 24–48 hours of ad approval.' },
         { q: 'How is Cost Per Lead (CPL) tracked and verified?', a: 'We set up end-to-end tracking using Google Tag Manager, UTM parameters, and conversion tracking so you see the exact cost per lead in real time.' },
-        { q: 'Do we need a new website before launching ads?', a: 'We audit your current website for free. If needed, we provide a dedicated high-converting mobile landing page with over 15% conversion rate.' },
+        { q: 'Do we need a new website before launching ads?', a: 'We audit your current website for free. If needed, we provide a dedicated mobile landing page.' },
       ],
     },
     cta: {

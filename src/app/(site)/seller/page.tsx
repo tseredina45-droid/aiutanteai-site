@@ -653,7 +653,7 @@ export default function SmartSellerLandingPage() {
             <div className="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="text-center sm:text-left">
                 <p className="text-sm font-bold text-[#03103b]">
-                  {language === 'it' ? 'L’assistente AI recupera questi clienti e si ripaga in 2–3 settimane' : language === 'en' ? 'The AI seller captures these leads and pays for itself within 2–3 weeks' : 'Умный продавец перехватывает этих клиентов и окупается уже за 2–3 недели'}
+                  {language === 'it' ? 'L’assistente AI risponde anche quando il team non è disponibile' : language === 'en' ? 'The AI seller replies even when your team is unavailable' : 'Умный продавец отвечает, даже когда команда занята'}
                 </p>
                 <p className="text-xs text-[#64748b]">
                   {language === 'it' ? 'Basta recuperare 2–3 ordini notturni al mese per coprire completamente il costo.' : language === 'en' ? 'Recovering just 2–3 nighttime inquiries per month covers the complete system.' : 'Достаточно спасти всего 2–3 ночные заявки в месяц, чтобы полностью покрыть систему.'}
@@ -722,26 +722,26 @@ export default function SmartSellerLandingPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
             <div className="p-5 rounded-2xl border border-slate-200 bg-white space-y-2">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#0171fe]">Мессенджеры</div>
+              <div className="text-xs font-bold uppercase tracking-wider text-[#0171fe]">{language === 'it' ? 'Messenger' : language === 'en' ? 'Messengers' : 'Мессенджеры'}</div>
               <div className="text-base font-bold text-[#03103b]">WhatsApp Business API, Telegram, Viber, VK</div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Мгновенные ответы в личных и групповых чатах, поддержка отправки фото, голосовых сообщений и файлов счетов.
+                {language === 'it' ? 'Risposte nelle chat, con invio di foto, messaggi vocali e documenti.' : language === 'en' ? 'Replies in chats, with photos, voice messages and documents.' : 'Мгновенные ответы в личных и групповых чатах, поддержка отправки фото, голосовых сообщений и файлов счетов.'}
               </p>
             </div>
 
             <div className="p-5 rounded-2xl border border-slate-200 bg-white space-y-2">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#0171fe]">CRM-системы</div>
+              <div className="text-xs font-bold uppercase tracking-wider text-[#0171fe]">{language === 'it' ? 'CRM' : language === 'en' ? 'CRM' : 'CRM-системы'}</div>
               <div className="text-base font-bold text-[#03103b]">amoCRM, Bitrix24, YClients, RetailCRM</div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Автоматическое заведение контактов, заполнение полей квалификации, прикрепление транскрипта и смена статусов воронки.
+                {language === 'it' ? 'Nuovi contatti, dati della richiesta e testo della chat registrati automaticamente.' : language === 'en' ? 'New contacts, request details and chat transcripts recorded automatically.' : 'Автоматическое заведение контактов, заполнение полей квалификации, прикрепление транскрипта и смена статусов воронки.'}
               </p>
             </div>
 
             <div className="p-5 rounded-2xl border border-slate-200 bg-white space-y-2">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#0171fe]">Сайты и виджеты</div>
+              <div className="text-xs font-bold uppercase tracking-wider text-[#0171fe]">{language === 'it' ? 'Siti e widget' : language === 'en' ? 'Websites and widgets' : 'Сайты и виджеты'}</div>
               <div className="text-base font-bold text-[#03103b]">Tilda, 1C-Битрикс, WordPress, Custom API</div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Легкий скрипт онлайн-консультанта на сайт: всплывает в нужный момент, удерживает посетителей и забирает телефон.
+                {language === 'it' ? 'Chat sul sito che risponde ai visitatori e raccoglie i contatti.' : language === 'en' ? 'Website chat that answers visitors and collects contact details.' : 'Легкий скрипт онлайн-консультанта на сайт: всплывает в нужный момент, удерживает посетителей и забирает телефон.'}
               </p>
             </div>
           </div>

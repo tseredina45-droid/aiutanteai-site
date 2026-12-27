@@ -232,7 +232,7 @@ export const en: TranslationSchema = {
     badge: 'GOOGLE ADS • MAPS • BANNERS • YOUTUBE • SMART TV • SOCIALS',
     title: 'We design and launch high-converting advertising ',
     titleAccent: 'tailored to your business and budget',
-    subtitle: 'No wasted ad spend. We analyze your niche, location, and target audience to select the most profitable channels: Google Ads search, Google Business Profile, Google Maps, YouTube 4K, Smart TV, and direct-to-chat social ads.',
+    subtitle: 'We analyze your niche, location, and target audience to select the right channels: Google Ads search, Google Business Profile, Google Maps, YouTube 4K, Smart TV, and direct-to-chat social ads.',
     btnSelect: 'CHOOSE AD CHANNEL',
     btnCalculate: 'GET MEDIA PLAN & ESTIMATE',
     benefits: {
