@@ -32,7 +32,7 @@ const I18nContext = React.createContext<I18nContextValue | null>(null);
 const STORAGE_KEY = 'aiutante_lang';
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = React.useState<LanguageCode>('it');
+  const [language, setLanguageState] = React.useState<LanguageCode>('ru');
 
   // Инициализация языка из localStorage или cookie при монтировании
   React.useEffect(() => {
@@ -58,10 +58,12 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
           document.documentElement.lang = 'en';
           return;
         }
-        // По умолчанию для итальянского агентства — итальянский
-        setLanguageState('it');
-        document.documentElement.lang = 'it';
-        return;
+        if (browserLang.startsWith('it')) {
+          setLanguageState('it');
+          document.documentElement.lang = 'it';
+          return;
+        }
+        // Для остальных языков остается русский (основной рынок)
       }
     } catch {
       // Игнорируем в случае запрета cookie/localStorage

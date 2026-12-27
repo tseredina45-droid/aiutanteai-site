@@ -80,7 +80,7 @@ export default function RootLayout({
 
   return (
     <html
-      lang="it"
+      lang="ru"
       className={`${inter.variable} ${plusJakarta.variable} ${GeistSans.variable} ${GeistMono.variable}`}
     >
       <head>
