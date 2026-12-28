@@ -1,5 +1,5 @@
 // Aiutante AI Service Worker
-const CACHE_NAME = 'aiutante-cache-v2';
+const CACHE_NAME = 'aiutante-cache-v3';
 
 const STATIC_ASSETS = [
   '/',
@@ -14,7 +14,7 @@ const STATIC_ASSETS = [
   '/icon-512.png',
   '/apple-touch-icon.png',
   '/alutante-logo-sign.png',
-  '/alutante-logo-brand.png'
+  '/aiutante-logo-brand.png'
 ];
 
 self.addEventListener('install', (event) => {

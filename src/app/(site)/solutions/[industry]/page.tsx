@@ -50,7 +50,7 @@ export async function generateMetadata({
       type: 'website',
       images: [
         {
-          url: `${SITE_URL}/alutante-logo-brand.png`,
+          url: `${SITE_URL}/aiutante-logo-brand.png`,
           width: 1200,
           height: 630,
           alt: solution.h1,
@@ -61,7 +61,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title: solution.metaTitle,
       description: solution.metaDescription,
-      images: [`${SITE_URL}/alutante-logo-brand.png`],
+      images: [`${SITE_URL}/aiutante-logo-brand.png`],
     },
   };
 }

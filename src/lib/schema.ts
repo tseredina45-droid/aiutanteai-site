@@ -18,8 +18,8 @@ export function getRootSchema() {
         '@id': `${SITE_URL}/#organization`,
         name: SITE_NAME,
         url: SITE_URL,
-        logo: `${SITE_URL}/alutante-logo-brand.png`,
-        image: `${SITE_URL}/alutante-logo-brand.png`,
+        logo: `${SITE_URL}/aiutante-logo-brand.png`,
+        image: `${SITE_URL}/aiutante-logo-brand.png`,
         description:
           'Внедряем искусственный интеллект в бизнес: ИИ-продавцы 24/7, контекстный трафик, фото и видео, виртуальная примерка одежды.',
         telephone: '+39 334 312 5173',
