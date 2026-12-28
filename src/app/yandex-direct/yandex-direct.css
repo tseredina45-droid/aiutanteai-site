@@ -80,16 +80,19 @@
 .yd-top .yd-logo img.yd-sign{height:42px}
 @media(max-width:600px){.yd-top .yd-logo img{height:20px}.yd-top .yd-logo img.yd-sign{height:36px}}
 
-.yd-hero{overflow:hidden}
+/* Первый экран: чистый белый фон, яркие акценты и попугай */
+.yd-top,.yd-hero{background:#fff}
+.yd .yd-hero .yd-cond{display:inline-block;margin-top:14px;padding:8px 14px;border-radius:10px;background:#ffd43b;color:var(--ink)}
 .yd-hero .yd-w{position:relative}
-.yd-parrot{position:absolute;right:24px;bottom:-72px;pointer-events:none}
-.yd-parrot img{display:block;width:240px;height:auto}
-@media(min-width:601px) and (max-width:1000px){.yd-parrot img{width:150px}}
+.yd-hero+.yd-s{background:var(--soft)}
+.yd-parrot{position:absolute;right:56px;top:80px;pointer-events:none}
+.yd-parrot img{display:block;width:153px;height:450px}
+@media(min-width:601px) and (max-width:1000px){.yd-parrot{right:24px;top:70px}.yd-parrot img{width:122px;height:360px}}
 @media(max-width:600px){
-.yd-hero .yd-b{position:relative}
-.yd-hero .yd-b .yd-btn{position:relative;z-index:1}
-.yd-parrot{right:6px;bottom:calc(100% - 4px)}
-.yd-parrot img{width:104px}
-.yd-hero .yd-offer{padding-right:104px}
+.yd-hero .yd-w>p,.yd-hero .yd-offer{padding-right:92px}
 .yd-hero .yd-offer s{margin-left:0}
+.yd .yd-hero .yd-cond{font-size:16px;padding:8px 12px}
+.yd-hero .yd-b{position:relative}
+.yd-parrot{right:0;top:auto;bottom:calc(100% + 10px)}
+.yd-parrot img{width:92px;height:271px}
 }

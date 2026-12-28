@@ -26,11 +26,11 @@ export default function YandexDirectPage() {
     <p>Показываем вашу рекламу тем, кто уже ищет вашу услугу. Аудит бесплатно.</p>
     <Offer />
     <div className="yd-b"><a className="yd-btn" href="#form">Оставить заявку</a><a className="yd-btn yd-alt" href="https://t.me/tatyDos" target="_blank" rel="noopener">Написать в Telegram</a>
-      {/* Фирменный попугай: выглядывает из-за кнопки на телефоне и из-за края блока на компьютере */}
+      {/* Фирменный попугай на жёрдочке справа от цены */}
       <picture className="yd-parrot">
         <source media="(prefers-reduced-motion: reduce)" srcSet="/images/parrot.webp" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/parrot-anim.webp" width={268} height={380} alt="Попугай Aiutante AI" />
+        <img src="/images/parrot-anim.webp" width={327} height={962} alt="Попугай Aiutante AI" />
       </picture>
     </div>
   </div></section>
