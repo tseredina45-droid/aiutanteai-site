@@ -82,7 +82,7 @@
 
 /* Первый экран: чистый белый фон, яркие акценты и попугай */
 .yd-top,.yd-hero{background:#fff}
-.yd .yd-hero .yd-cond{display:inline-block;margin-top:14px;padding:8px 14px;border-radius:10px;background:#ffd43b;color:var(--ink)}
+.yd .yd-hero .yd-cond{display:inline-block;margin-top:14px;padding:8px 14px;border-radius:10px;background:#0f7a3d;color:#fff}
 .yd-hero .yd-w{position:relative}
 .yd-hero+.yd-s{background:var(--soft)}
 .yd-parrot{position:absolute;right:56px;top:80px;pointer-events:none}
