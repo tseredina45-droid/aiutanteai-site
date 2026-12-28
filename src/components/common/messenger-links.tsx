@@ -37,10 +37,10 @@ export function MessengerLinks() {
   );
 }
 
-/** Круглые кнопки в углу экрана на всех страницах */
+/** Круглые кнопки справа на всех страницах. Подняты, потому что нижний правый угол занимает значок Netlify */
 export function MessengerFloating() {
   return (
-    <div className="fixed bottom-4 right-4 z-40 flex flex-col gap-3">
+    <div className="fixed bottom-24 right-4 z-40 flex flex-col gap-3">
       {LINKS.map(({ label, href, Icon, color }) => (
         <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className={`flex h-12 w-12 items-center justify-center rounded-full text-white shadow-lg transition-colors ${color}`}>
           <Icon className="h-6 w-6" />
