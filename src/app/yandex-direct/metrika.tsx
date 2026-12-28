@@ -2,8 +2,8 @@
 
 import * as React from 'react';
 
-// Номер счётчика Яндекс Метрики. Пока пусто, Метрика не загружается.
-const METRIKA_ID: string = '';
+// Номер счётчика Яндекс Метрики (Aiutante AI)
+const METRIKA_ID: string = '116120838';
 
 const CHOICE_KEY = 'aiutante_metrika';
 
