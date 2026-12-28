@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { submitLeadAction } from '@/server/actions/leads';
-import { reachGoal } from './metrika';
+import { reachGoal } from '@/components/common/metrika';
 
 export function DirectForm() {
   const [status, setStatus] = React.useState<'idle' | 'sending' | 'ok' | 'error'>('idle');

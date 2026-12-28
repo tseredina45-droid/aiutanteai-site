@@ -109,10 +109,10 @@ export default function PrivacyPage() {
             </h2>
             <p>
               {language === 'it'
-                ? 'Il sito salva la lingua scelta. La pagina sulla pubblicità Yandex usa Yandex Metrica (OOO Yandex, Russia), che con i cookie raccoglie dati su visite, dispositivo e invio del modulo. Non inviamo a Metrica nome, telefono o testo della richiesta. Nei paesi europei Metrica si attiva solo dopo il consenso; negli altri si può disattivare nell’avviso sulla pagina.'
+                ? 'Il sito salva la lingua scelta. Il sito usa anche Yandex Metrica (OOO Yandex, Russia), che con i cookie raccoglie dati su visite, dispositivo e invio dei moduli. Non inviamo a Metrica nome, telefono o testo della richiesta. Nei paesi europei Metrica si attiva solo dopo il consenso; negli altri si può disattivare nell’avviso sul sito.'
                 : language === 'en'
-                ? 'The site saves your chosen language. The Yandex advertising page uses Yandex Metrica (Yandex LLC, Russia), which uses cookies to collect data on visits, device and form submission. We do not send your name, phone number or message to Metrica. In European countries Metrica starts only after consent; elsewhere you can turn it off in the notice on the page.'
-                : 'Сайт запоминает выбранный язык. На странице о рекламе в Яндексе работает Яндекс Метрика (ООО «Яндекс», Россия): с помощью cookie она собирает данные о посещении, устройстве и факте отправки формы. Имя, телефон и текст заявки мы в Метрику не передаём. В европейских странах Метрика включается только после согласия, в остальных её можно отключить в уведомлении на странице.'}
+                ? 'The site saves your chosen language. It also uses Yandex Metrica (Yandex LLC, Russia), which uses cookies to collect data on visits, device and form submissions. We do not send your name, phone number or message to Metrica. In European countries Metrica starts only after consent; elsewhere you can turn it off in the notice on the site.'
+                : 'Сайт запоминает выбранный язык. На всех страницах работает Яндекс Метрика (ООО «Яндекс», Россия): с помощью cookie она собирает данные о посещении, устройстве и факте отправки форм. Имя, телефон и текст заявки мы в Метрику не передаём. В европейских странах Метрика включается только после согласия, в остальных её можно отключить в уведомлении на сайте.'}
             </p>
           </section>
         </div>

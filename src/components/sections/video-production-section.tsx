@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { submitLeadAction } from '@/server/actions/leads';
+import { reachGoal } from '@/components/common/metrika';
 import { useI18n } from '@/i18n';
 import { videoProductionTranslations } from '@/i18n/locales/sections/video';
 
@@ -84,6 +85,7 @@ export function VideoProductionSection() {
       const res = await submitLeadAction(null, formData);
       if (res.success) {
         setIsSubmitted(true);
+        reachGoal('lead_sent');
       } else {
         setSubmitError(true);
       }

@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { leadFormSchema, LeadFormData } from '@/lib/validators/lead';
 import { submitLeadAction } from '@/server/actions/leads';
+import { reachGoal } from '@/components/common/metrika';
 import { Input } from '@/components/ui/input';
 import { CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import { useI18n } from '@/i18n';
@@ -57,6 +58,7 @@ export function ContactForm({ onSuccess, className, topic }: ContactFormProps) {
       });
 
       if (response.success) {
+        reachGoal('lead_sent');
         reset();
         if (onSuccess) {
           onSuccess();
