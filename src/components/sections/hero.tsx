@@ -21,7 +21,7 @@ export function HeroSection() {
             <span className="truncate">{t.home.hero.badge}</span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-5xl font-black tracking-tight text-[#03103b] leading-snug sm:leading-tight break-words">
+          <h1 className="text-2xl sm:text-3xl md:text-5xl font-black tracking-tight text-[#03103b] leading-snug sm:leading-tight break-words [text-wrap:balance]">
             {t.home.hero.titleBefore} <br className="hidden sm:inline" />
             <span className="text-[#0171fe]">{t.home.hero.titleAccent}</span>
           </h1>
@@ -48,7 +48,13 @@ export function HeroSection() {
           </div>
 
           {/* Иллюстрация */}
-          <div className="w-full pt-2 sm:pt-4 max-w-4xl mx-auto">
+          <div className="relative w-full pt-[92px] md:pt-10 max-w-4xl mx-auto">
+            {/* Фирменный попугай сидит на верхнем краю картинки, хвост свисает на неё */}
+            <picture className="pointer-events-none absolute z-10 right-3 top-[6px] w-[64px] md:right-[-24px] md:top-[-88px] md:w-[104px] lg:right-[-44px] lg:top-[-140px] lg:w-[136px]">
+              <source media="(prefers-reduced-motion: reduce)" srcSet="/images/parrot.webp" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/parrot-anim.webp" width={327} height={962} alt="Aiutante AI" className="block h-auto w-full" />
+            </picture>
             <div className="relative rounded-xl sm:rounded-2xl md:rounded-3xl overflow-hidden border border-slate-200/80 shadow-2xl bg-slate-50 group">
               <Image
                 src="/images/hero_executive_workspace.webp"
