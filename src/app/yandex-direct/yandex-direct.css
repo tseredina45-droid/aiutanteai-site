@@ -69,3 +69,13 @@
 .yd-foot a{color:#c9d5ee}
 @media(max-width:820px){.yd-end .yd-w{grid-template-columns:1fr}}
 @media(max-width:600px){.yd-hero{padding-top:40px}.yd-form{padding:20px}.yd-foot .yd-w{padding-bottom:150px}}
+
+.yd .yd-offer{margin-top:28px}
+.yd .yd-offer .yd-now{margin:0;max-width:none;font-size:clamp(38px,6vw,60px);font-weight:800;color:var(--blue);line-height:1.05;letter-spacing:-.02em}
+.yd .yd-offer s{font-size:.5em;font-weight:700;color:#5d6b88;letter-spacing:0;margin-left:8px;white-space:nowrap}
+.yd .yd-offer .yd-cond{margin-top:10px;font-size:18px;font-weight:700;color:var(--ink)}
+.yd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.yd-logo{display:flex;align-items:center;gap:10px}
+.yd-top .yd-logo img{height:24px}
+.yd-top .yd-logo img.yd-sign{height:42px}
+@media(max-width:600px){.yd-top .yd-logo img{height:20px}.yd-top .yd-logo img.yd-sign{height:36px}}
