@@ -5,23 +5,34 @@ import { DirectForm } from './direct-form';
 import './yandex-direct.css';
 
 export const metadata: Metadata = constructMetadata({
-  title: 'Настройка рекламы в Яндексе от 10 000 ₽',
+  title: 'Настройка рекламы в Яндексе: 15 000 ₽ для новых клиентов',
   description:
-    'Настройка Яндекс Директа для бизнеса: подбор запросов, объявления, учёт заявок и отчёт. Аудит и расчёт стоимости бесплатно.',
+    'Настройка Яндекс Директа для бизнеса: подбор запросов, объявления, учёт заявок и отчёт. Аудит бесплатно.',
   path: '/yandex-direct',
 });
+
+function Offer() {
+  return (
+    <div className="yd-offer">
+      <p className="yd-now">15&nbsp;000&nbsp;₽ <s><span className="yd-sr">вместо </span>20&nbsp;000&nbsp;₽</s></p>
+      <p className="yd-cond">Скидка 5&nbsp;000&nbsp;₽ на первую настройку для новых клиентов</p>
+    </div>
+  );
+}
 
 export default function YandexDirectPage() {
   return (
     <div className="yd">
   <header className="yd-top"><div className="yd-w">
-    {/* eslint-disable-next-line @next/next/no-img-element */}
-    <a href="/"><img src="/alutante-logo-brand.webp" alt="Aiutante AI" /></a>
+    {/* eslint-disable @next/next/no-img-element */}
+    <a className="yd-logo" href="/"><img className="yd-sign" src="/alutante-logo-sign.webp" alt="" /><img src="/alutante-logo-brand.webp" alt="Aiutante AI" /></a>
+    {/* eslint-enable @next/next/no-img-element */}
     <a className="yd-tg" href={SITE_CONFIG.messengers.telegram} target="_blank" rel="noopener noreferrer">Telegram</a>
   </div></header>
   <section className="yd-hero"><div className="yd-w">
-    <h1>Настройка рекламы в&nbsp;Яндексе от&nbsp;10&nbsp;000&nbsp;₽</h1>
-    <p>Показываем вашу рекламу тем, кто уже ищет вашу услугу. Аудит и расчёт стоимости бесплатно.</p>
+    <h1>Настройка рекламы в&nbsp;Яндексе</h1>
+    <p>Показываем вашу рекламу тем, кто уже ищет вашу услугу. Аудит бесплатно.</p>
+    <Offer />
     <div className="yd-b"><a className="yd-btn" href="#form">Оставить заявку</a><a className="yd-btn yd-alt" href="https://t.me/tatyDos" target="_blank" rel="noopener">Написать в Telegram</a></div>
   </div></section>
 
@@ -56,8 +67,8 @@ export default function YandexDirectPage() {
   </div></section>
 
   <section className="yd-s yd-soft"><div className="yd-w yd-price">
-    <div><h2>Стоимость настройки</h2><div className="yd-sum">от&nbsp;10&nbsp;000&nbsp;₽</div><p style={{ marginTop: '16px' }}>Рекламный бюджет оплачивается отдельно, напрямую Яндексу. Точную сумму назовём после бесплатного аудита.</p></div>
-    <a className="yd-btn" href="#form">Узнать стоимость</a>
+    <div><h2>Стоимость настройки</h2><Offer /><p style={{ marginTop: '16px' }}>Рекламный бюджет оплачивается отдельно, напрямую Яндексу. Аудит бесплатный.</p></div>
+    <a className="yd-btn" href="#form">Оставить заявку</a>
   </div></section>
 
   <section className="yd-s"><div className="yd-w">
@@ -71,7 +82,7 @@ export default function YandexDirectPage() {
   <section className="yd-s yd-end" id="form"><div className="yd-w">
     <div>
       <h2>Расскажите о вашем бизнесе</h2>
-      <p>Посмотрим рекламу или идею запуска и бесплатно посчитаем стоимость.</p>
+      <p>Посмотрим рекламу или идею запуска и бесплатно посчитаем рекламный бюджет.</p>
       <div className="yd-b">
         <a className="yd-btn yd-alt" href={SITE_CONFIG.messengers.telegram} target="_blank" rel="noopener noreferrer">Telegram</a>
         <a className="yd-btn yd-alt" href={SITE_CONFIG.messengers.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
