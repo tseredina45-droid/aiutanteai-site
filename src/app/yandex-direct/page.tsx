@@ -2,23 +2,15 @@ import type { Metadata } from 'next';
 import { constructMetadata } from '@/lib/seo';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { DirectForm } from './direct-form';
+import { Offer } from './offer';
 import './yandex-direct.css';
 
 export const metadata: Metadata = constructMetadata({
-  title: 'Настройка рекламы в Яндексе: 15 000 ₽ для новых клиентов',
+  title: 'Настройка рекламы в Яндексе с бесплатным аудитом',
   description:
     'Настройка Яндекс Директа для бизнеса: подбор запросов, объявления, учёт заявок и отчёт. Аудит бесплатно.',
   path: '/yandex-direct',
 });
-
-function Offer() {
-  return (
-    <div className="yd-offer">
-      <p className="yd-now">15&nbsp;000&nbsp;₽ <s><span className="yd-sr">вместо </span>20&nbsp;000&nbsp;₽</s></p>
-      <p className="yd-cond">Скидка 5&nbsp;000&nbsp;₽ на первую настройку для новых клиентов</p>
-    </div>
-  );
-}
 
 export default function YandexDirectPage() {
   return (
