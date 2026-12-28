@@ -48,12 +48,12 @@ export function HeroSection() {
           </div>
 
           {/* Иллюстрация */}
-          <div className="relative w-full pt-[92px] md:pt-10 max-w-4xl mx-auto">
-            {/* Фирменный попугай сидит на верхнем краю картинки, хвост свисает на неё */}
-            <picture className="pointer-events-none absolute z-10 right-3 top-[6px] w-[64px] md:right-[-24px] md:top-[-88px] md:w-[104px] lg:right-[-44px] lg:top-[-140px] lg:w-[136px]">
-              <source media="(prefers-reduced-motion: reduce)" srcSet="/images/parrot.webp" />
+          <div className="relative w-full pt-[92px] md:pt-10 lg:pt-14 max-w-4xl mx-auto">
+            {/* Фирменный попугай держится лапами за верхний край картинки: линия края на 89% высоты файла */}
+            <picture className="pointer-events-none absolute z-10 right-2 top-[92px] w-[84px] md:right-1 md:top-10 md:w-[90px] lg:right-1 lg:top-14 lg:w-[146px] -translate-y-[89%]">
+              <source media="(prefers-reduced-motion: reduce)" srcSet="/images/parrot-sit.webp" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/parrot-anim.webp" width={327} height={962} alt="Aiutante AI" className="block h-auto w-full" />
+              <img src="/images/parrot-sit-anim.webp" width={211} height={295} alt="Aiutante AI" className="block h-auto w-full" />
             </picture>
             <div className="relative rounded-xl sm:rounded-2xl md:rounded-3xl overflow-hidden border border-slate-200/80 shadow-2xl bg-slate-50 group">
               <Image
