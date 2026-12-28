@@ -79,3 +79,17 @@
 .yd-top .yd-logo img{height:24px}
 .yd-top .yd-logo img.yd-sign{height:42px}
 @media(max-width:600px){.yd-top .yd-logo img{height:20px}.yd-top .yd-logo img.yd-sign{height:36px}}
+
+.yd-hero{overflow:hidden}
+.yd-hero .yd-w{position:relative}
+.yd-parrot{position:absolute;right:24px;bottom:-72px;pointer-events:none}
+.yd-parrot img{display:block;width:240px;height:auto}
+@media(min-width:601px) and (max-width:1000px){.yd-parrot img{width:150px}}
+@media(max-width:600px){
+.yd-hero .yd-b{position:relative}
+.yd-hero .yd-b .yd-btn{position:relative;z-index:1}
+.yd-parrot{right:6px;bottom:calc(100% - 4px)}
+.yd-parrot img{width:104px}
+.yd-hero .yd-offer{padding-right:104px}
+.yd-hero .yd-offer s{margin-left:0}
+}
