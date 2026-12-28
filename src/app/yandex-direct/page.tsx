@@ -17,7 +17,7 @@ export default function YandexDirectPage() {
     <div className="yd">
   <header className="yd-top"><div className="yd-w">
     {/* eslint-disable @next/next/no-img-element */}
-    <a className="yd-logo" href="/"><img className="yd-sign" src="/alutante-logo-sign.webp" alt="" /><img src="/alutante-logo-brand.webp" alt="Aiutante AI" /></a>
+    <a className="yd-logo" href="/"><img className="yd-sign" src="/alutante-logo-sign.webp" alt="" /><img src="/aiutante-logo-brand.webp" alt="Aiutante AI" /></a>
     {/* eslint-enable @next/next/no-img-element */}
     <a className="yd-tg" href={SITE_CONFIG.messengers.telegram} target="_blank" rel="noopener noreferrer">Telegram</a>
   </div></header>

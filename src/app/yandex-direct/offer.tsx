@@ -2,9 +2,9 @@
 
 import * as React from 'react';
 
-// Скидка действует по 30 декабря включительно, по московскому времени.
+// Скидка действует по 10 января 2027 года включительно, по московскому времени.
 // После этой даты страница сама показывает обычную цену.
-const OFFER_ENDS = Date.parse('2026-12-31T00:00:00+03:00');
+const OFFER_ENDS = Date.parse('2027-01-11T00:00:00+03:00');
 
 export function Offer() {
   const [active, setActive] = React.useState(true);
@@ -27,7 +27,7 @@ export function Offer() {
   return (
     <div className="yd-offer">
       <p className="yd-now">15&nbsp;000&nbsp;₽ <s><span className="yd-sr">вместо </span>20&nbsp;000&nbsp;₽</s></p>
-      <p className="yd-cond">Скидка 5&nbsp;000&nbsp;₽ до&nbsp;30&nbsp;декабря включительно</p>
+      <p className="yd-cond">Скидка 5&nbsp;000&nbsp;₽ до&nbsp;10&nbsp;января включительно</p>
     </div>
   );
 }

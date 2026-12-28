@@ -31,7 +31,7 @@ export function Logo({
         className={signClassName}
       />
       <Image
-        src="/alutante-logo-brand.webp"
+        src="/aiutante-logo-brand.webp"
         alt="Aiutante AI"
         width={180}
         height={31}

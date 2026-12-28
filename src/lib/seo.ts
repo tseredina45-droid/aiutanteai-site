@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const SITE_URL = 'https://aiutanteai.com';
 export const SITE_NAME = 'Aiutante AI';
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/alutante-logo-brand.png`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/aiutante-logo-brand.png`;
 
 export interface MetadataOptions {
   title: string;
