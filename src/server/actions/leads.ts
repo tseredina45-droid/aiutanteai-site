@@ -134,21 +134,43 @@ async function sendTelegramNotification(payload: {
     .filter(Boolean)
     .join('\n');
 
-  try {
-    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text,
-      }),
-    });
-    if (!res.ok) {
-      console.error('Telegram не принял уведомление:', res.status, await res.text());
+  // Кнопки под заявкой: открывают чат с клиентом, в WhatsApp ответ уже вписан
+  const phone = toInternational(payload.phone);
+  const hello = payload.name && !/^(клиент|не указан.*)$/i.test(payload.name) ? `Здравствуйте, ${payload.name}!` : 'Здравствуйте!';
+  const reply = `${hello} Это Татьяна, Aiutante AI. Получила вашу заявку с сайта. Пришлите, пожалуйста, ссылку на ваш сайт или соцсети. Посмотрю и расскажу, что можно сделать.`;
+  const buttons = phone && {
+    inline_keyboard: [
+      [{ text: 'Ответить в WhatsApp', url: `https://wa.me/${phone}?text=${encodeURIComponent(reply)}` }],
+      [{ text: 'Найти в Telegram', url: `https://t.me/+${phone}` }],
+    ],
+  };
+
+  const send = async (extra: Record<string, unknown>) => {
+    try {
+      const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: chatId, text, ...extra }),
+      });
+      if (!res.ok) console.error('Telegram не принял уведомление:', res.status, await res.text());
+      return res.ok;
+    } catch (err) {
+      console.error('Ошибка отправки уведомления в Telegram:', err);
+      return false;
     }
-    return res.ok;
-  } catch (err) {
-    console.error('Ошибка отправки уведомления в Telegram:', err);
-    return false;
-  }
+  };
+
+  // Если Telegram не примет кнопки, заявка всё равно должна дойти обычным текстом
+  if (buttons && (await send({ reply_markup: buttons }))) return true;
+  return send({});
+}
+
+/** Номер в международном виде без плюса. null, если страна непонятна */
+function toInternational(raw: string): string | null {
+  const digits = raw.replace(/\D/g, '');
+  if (raw.trim().startsWith('+')) return digits.length >= 10 ? digits.replace(/^8(?=9\d{9}$)/, '7') : null;
+  if (/^[78]\d{10}$/.test(digits)) return `7${digits.slice(1)}`;
+  if (/^9\d{9}$/.test(digits)) return `7${digits}`;
+  if (/^3\d{9}$/.test(digits)) return `39${digits}`;
+  return null;
 }

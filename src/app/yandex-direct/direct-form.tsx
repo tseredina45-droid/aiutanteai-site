@@ -2,11 +2,14 @@
 
 import * as React from 'react';
 import { submitLeadAction } from '@/server/actions/leads';
+import { SITE_CONFIG } from '@/lib/site-config';
 import { reachGoal } from '@/components/common/metrika';
 
 export function DirectForm() {
   const [status, setStatus] = React.useState<'idle' | 'sending' | 'ok' | 'error'>('idle');
   const [error, setError] = React.useState('');
+  const [name, setName] = React.useState('');
+  const hello = encodeURIComponent('Здравствуйте! Оставил(а) заявку на настройку Директа. Мой сайт: ');
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -34,6 +37,7 @@ export function DirectForm() {
     try {
       const res = await submitLeadAction(null, lead);
       if (res.success) {
+        setName(String(form.get('name') || '').trim().slice(0, 40));
         setStatus('ok');
         reachGoal('lead_sent');
         return;
@@ -48,8 +52,13 @@ export function DirectForm() {
   if (status === 'ok') {
     return (
       <div className="yd-form" role="status">
-        <h3>Заявка отправлена</h3>
-        <p className="yd-ok">Спасибо! Свяжемся с вами по указанному номеру.</p>
+        <h3>{name ? `${name}, спасибо! Заявка у меня` : 'Спасибо! Заявка у меня'}</h3>
+        <p className="yd-ok">Это Татьяна, Aiutante AI. Посмотрю вашу заявку и свяжусь с вами по указанному номеру.</p>
+        <p className="yd-ok">Чтобы быстрее подготовить аудит, пришлите ссылку на ваш сайт:</p>
+        <div className="yd-b">
+          <a className="yd-btn" href={`${SITE_CONFIG.messengers.telegram}?text=${hello}`} target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a className="yd-btn yd-alt" href={`${SITE_CONFIG.messengers.whatsapp}?text=${hello}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </div>
       </div>
     );
   }

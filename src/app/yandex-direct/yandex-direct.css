@@ -96,3 +96,6 @@
 .yd-parrot{right:0;top:auto;bottom:calc(100% + 10px)}
 .yd-parrot img{width:92px;height:271px}
 }
+.yd-form .yd-b{margin-top:4px}
+.yd .yd-form .yd-b a.yd-btn{background:var(--blue);color:#fff;border:2px solid var(--blue)}
+.yd .yd-form .yd-b a.yd-btn.yd-alt{background:#fff;color:var(--blue)}
