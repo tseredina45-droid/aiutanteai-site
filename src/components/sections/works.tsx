@@ -8,32 +8,26 @@ const TEXT = {
   ru: {
     title: 'Наши работы',
     dress: { title: 'Платье: от фото товара до видео', text: 'Создали модель, надели на неё платье и сделали ролик на набережной. Без студии, съёмки и поездки.' },
-    trousers: { title: 'Брюки из каталога в готовом образе', text: 'Взяли обычное фото товара и собрали образ для соцсетей и карточки. Цвет и крой брюк сохранили.' },
     clips: { title: 'Рекламные ролики', text: 'Парфюм, мода и косметика. Сюжет, персонажей, монтаж и звук сделали без съёмок.' },
     avatar: { title: 'Аватар и фотосессия по портрету', text: 'По обычному портрету сделали серию образов и говорящее видео. Ехать в студию и вставать перед камерой не нужно.' },
     cards: { title: 'Карточки и визуалы для товара', text: 'Инфографика для маркетплейса и атмосферные кадры для соцсетей.' },
-    site: { title: 'Сайт под заявки', text: 'Лендинг для сервиса по вывозу советских вещей: тексты, дизайн, форма заявки.' },
-    cap: { fashion: 'Мода, 20 секунд', portrait: 'Портрет', looks: 'Фотосессия', avatar: 'Говорящий аватар, 44 секунды', card: 'Карточка с инфографикой', scene: 'Кадр для соцсетей', hero: 'Первый экран', items: 'Блок с категориями', dress: '1. Фото товара', sheet: '2. Модель', look: '3. Образ', video: '4. Видео', cosmetics: 'Косметика, 16 секунд', perfume: 'Парфюм, 32 секунды', source: 'Фото товара', result: 'Готовый образ' },
+    cap: { fashion: 'Мода, 20 секунд', portrait: 'Портрет', looks: 'Фотосессия', avatar: 'Говорящий аватар, 20 секунд', card: 'Карточка с инфографикой', scene: 'Кадр для соцсетей', dress: '1. Фото товара', sheet: '2. Модель', look: '3. Образ', video: '4. Видео', cosmetics: 'Косметика, 16 секунд', perfume: 'Парфюм, 32 секунды' },
   },
   it: {
     title: 'I nostri lavori',
     dress: { title: 'Abito: dalla foto prodotto al video', text: 'Abbiamo creato la modella, le abbiamo fatto indossare l’abito e realizzato un video sul lungomare. Senza studio, set o viaggi.' },
-    trousers: { title: 'Pantaloni da catalogo in un look completo', text: 'Da una semplice foto prodotto a un look per social e scheda prodotto. Colore e taglio restano gli stessi.' },
     clips: { title: 'Video pubblicitari', text: 'Profumo, moda e cosmetica. Storia, personaggi, montaggio e audio senza riprese.' },
     avatar: { title: 'Avatar e servizio fotografico da un ritratto', text: 'Da un semplice ritratto abbiamo creato una serie di look e un video parlante. Niente studio, niente telecamera.' },
     cards: { title: 'Schede e immagini prodotto', text: 'Infografiche per i marketplace e scene d’atmosfera per i social.' },
-    site: { title: 'Un sito per ricevere richieste', text: 'Landing page per un servizio di ritiro di oggetti sovietici: testi, design e modulo di contatto.' },
-    cap: { fashion: 'Moda, 20 secondi', portrait: 'Ritratto', looks: 'Servizio fotografico', avatar: 'Avatar parlante, 44 secondi', card: 'Scheda con infografica', scene: 'Immagine per i social', hero: 'Prima schermata', items: 'Sezione categorie', dress: '1. Foto prodotto', sheet: '2. Modella', look: '3. Look', video: '4. Video', cosmetics: 'Cosmetici, 16 secondi', perfume: 'Profumo, 32 secondi', source: 'Foto prodotto', result: 'Look finito' },
+    cap: { fashion: 'Moda, 20 secondi', portrait: 'Ritratto', looks: 'Servizio fotografico', avatar: 'Avatar parlante, 20 secondi', card: 'Scheda con infografica', scene: 'Immagine per i social', dress: '1. Foto prodotto', sheet: '2. Modella', look: '3. Look', video: '4. Video', cosmetics: 'Cosmetici, 16 secondi', perfume: 'Profumo, 32 secondi' },
   },
   en: {
     title: 'Our work',
     dress: { title: 'Dress: from product photo to video', text: 'We created the model, dressed her and made a seafront video. No studio, shoot or travel.' },
-    trousers: { title: 'Catalogue trousers in a finished look', text: 'From a plain product photo to a look for social media and product pages. Colour and cut stay the same.' },
     clips: { title: 'Advertising videos', text: 'Perfume, fashion and cosmetics. Story, characters, editing and sound, with no filming.' },
     avatar: { title: 'Avatar and photo shoot from a portrait', text: 'From an ordinary portrait we made a series of looks and a talking video. No studio, no camera.' },
     cards: { title: 'Product cards and visuals', text: 'Infographics for marketplaces and atmospheric shots for social media.' },
-    site: { title: 'A website that brings enquiries', text: 'Landing page for a Soviet-era item collection service: copy, design and enquiry form.' },
-    cap: { fashion: 'Fashion, 20 seconds', portrait: 'Portrait', looks: 'Photo shoot', avatar: 'Talking avatar, 44 seconds', card: 'Infographic card', scene: 'Social media visual', hero: 'First screen', items: 'Categories section', dress: '1. Product photo', sheet: '2. Model', look: '3. Look', video: '4. Video', cosmetics: 'Cosmetics, 16 seconds', perfume: 'Perfume, 32 seconds', source: 'Product photo', result: 'Finished look' },
+    cap: { fashion: 'Fashion, 20 seconds', portrait: 'Portrait', looks: 'Photo shoot', avatar: 'Talking avatar, 20 seconds', card: 'Infographic card', scene: 'Social media visual', dress: '1. Product photo', sheet: '2. Model', look: '3. Look', video: '4. Video', cosmetics: 'Cosmetics, 16 seconds', perfume: 'Perfume, 32 seconds' },
   },
 };
 
@@ -117,22 +111,6 @@ export function WorksSection() {
           </div>
         </div>
         <Clip name="dress-video" w={1280} h={720} caption={t.cap.video} />
-      </div>
-
-      <div className="mt-12 pt-10 border-t border-slate-200 space-y-6">
-        <Title {...t.trousers} />
-        <div className="grid gap-4 md:grid-cols-[1.4fr_1fr] md:gap-6 items-start">
-          <Shot src="/images/works/trousers-source.webp" w={900} h={718} caption={t.cap.source} />
-          <Shot src="/images/works/trousers-look.webp" w={800} h={1190} caption={t.cap.result} />
-        </div>
-      </div>
-
-      <div className="mt-12 pt-10 border-t border-slate-200 space-y-6">
-        <Title {...t.site} />
-        <div className="grid md:grid-cols-2 gap-4 md:gap-6 items-start">
-          <Shot src="/images/works/site-hero.webp" w={985} h={722} caption={t.cap.hero} />
-          <Shot src="/images/works/site-items.webp" w={985} h={680} caption={t.cap.items} />
-        </div>
       </div>
     </section>
   );

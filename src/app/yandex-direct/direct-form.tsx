@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { submitLeadAction } from '@/server/actions/leads';
+import { reachGoal } from './metrika';
 
 export function DirectForm() {
   const [status, setStatus] = React.useState<'idle' | 'sending' | 'ok' | 'error'>('idle');
@@ -34,6 +35,7 @@ export function DirectForm() {
       const res = await submitLeadAction(null, lead);
       if (res.success) {
         setStatus('ok');
+        reachGoal('lead_sent');
         return;
       }
     } catch (err) {

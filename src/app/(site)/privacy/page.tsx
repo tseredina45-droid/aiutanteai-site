@@ -101,6 +101,20 @@ export default function PrivacyPage() {
               {t.privacy.rightsContactText}
             </p>
           </section>
+
+          {/* Файлы cookie и Яндекс Метрика */}
+          <section className="space-y-4 border-t border-slate-100 pt-6">
+            <h2 className="text-xl font-black text-[#03103b] flex items-center gap-2">
+              {t.privacy.cookiesTitle}
+            </h2>
+            <p>
+              {language === 'it'
+                ? 'Il sito salva la lingua scelta. La pagina sulla pubblicità Yandex usa Yandex Metrica (OOO Yandex, Russia), che con i cookie raccoglie dati su visite, dispositivo e invio del modulo. Non inviamo a Metrica nome, telefono o testo della richiesta. Nei paesi europei Metrica si attiva solo dopo il consenso; negli altri si può disattivare nell’avviso sulla pagina.'
+                : language === 'en'
+                ? 'The site saves your chosen language. The Yandex advertising page uses Yandex Metrica (Yandex LLC, Russia), which uses cookies to collect data on visits, device and form submission. We do not send your name, phone number or message to Metrica. In European countries Metrica starts only after consent; elsewhere you can turn it off in the notice on the page.'
+                : 'Сайт запоминает выбранный язык. На странице о рекламе в Яндексе работает Яндекс Метрика (ООО «Яндекс», Россия): с помощью cookie она собирает данные о посещении, устройстве и факте отправки формы. Имя, телефон и текст заявки мы в Метрику не передаём. В европейских странах Метрика включается только после согласия, в остальных её можно отключить в уведомлении на странице.'}
+            </p>
+          </section>
         </div>
 
         {/* Футер карточки */}

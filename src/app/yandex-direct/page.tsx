@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { constructMetadata } from '@/lib/seo';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { DirectForm } from './direct-form';
+import { Metrika } from './metrika';
 import { Offer } from './offer';
 import './yandex-direct.css';
 
@@ -86,6 +87,7 @@ export default function YandexDirectPage() {
     <span>Aiutante AI, {SITE_CONFIG.phone}</span>
     <a href="/privacy">Политика конфиденциальности</a>
   </div></footer>
+  <Metrika />
 </div>
   );
 }

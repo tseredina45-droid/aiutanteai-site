@@ -79,3 +79,8 @@
 .yd-top .yd-logo img{height:24px}
 .yd-top .yd-logo img.yd-sign{height:42px}
 @media(max-width:600px){.yd-top .yd-logo img{height:20px}.yd-top .yd-logo img.yd-sign{height:36px}}
+.yd-bar{position:fixed;left:16px;bottom:16px;z-index:50;width:min(400px,calc(100% - 96px));background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px rgba(3,16,59,.16);padding:14px 16px;font-size:14px;line-height:1.4;color:var(--ink)}
+.yd-bar a{color:var(--blue)}
+.yd-bar div{display:flex;gap:8px;margin-top:10px}
+.yd-bar button{min-height:40px;padding:0 16px;border:1px solid var(--blue);border-radius:9px;background:var(--blue);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.yd-bar button.yd-no{background:#fff;color:var(--ink);border-color:#8a97b3}
