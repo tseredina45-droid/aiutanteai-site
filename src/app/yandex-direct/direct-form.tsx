@@ -84,7 +84,7 @@ export function DirectForm() {
       </label>
       {status === 'error' && <p className="yd-err" role="alert">{error}</p>}
       <button type="submit" disabled={status === 'sending'}>
-        {status === 'sending' ? 'Отправляем…' : 'Оставить заявку'}
+        {status === 'sending' ? 'Отправляем…' : 'Получить бесплатный аудит'}
       </button>
     </form>
   );

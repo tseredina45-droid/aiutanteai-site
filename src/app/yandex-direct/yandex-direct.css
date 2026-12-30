@@ -99,3 +99,19 @@
 .yd-form .yd-b{margin-top:4px}
 .yd .yd-form .yd-b a.yd-btn{background:var(--blue);color:#fff;border:2px solid var(--blue)}
 .yd .yd-form .yd-b a.yd-btn.yd-alt{background:#fff;color:var(--blue)}
+
+/* Аудит, гарантия возврата */
+.yd .yd-hero .yd-note{margin-top:18px;font-size:17px;color:var(--ink);font-weight:600;max-width:560px;padding-right:0}
+.yd-audit{display:grid;grid-template-columns:1fr 1fr;gap:32px 64px;align-items:center}
+.yd-audit p{margin-top:16px}
+.yd-audit ul{list-style:none}
+.yd-audit li{padding:18px 0;border-top:1px solid var(--line)}
+.yd-audit li:last-child{border-bottom:1px solid var(--line)}
+.yd-audit li strong{color:var(--ink)}
+.yd-guard{border:2px solid #0f7a3d;border-radius:16px;padding:26px 28px;flex:1 1 340px}
+.yd-guard p{margin-top:8px}
+.yd-guard .yd-b{margin-top:20px}
+.yd-price{align-items:center}
+@media(max-width:820px){.yd-audit{grid-template-columns:1fr}}
+@media(max-width:600px){.yd-guard{padding:22px 20px}}
+.yd-guard{background:#fff}

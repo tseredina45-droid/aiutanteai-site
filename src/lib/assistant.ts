@@ -2,7 +2,7 @@ import { isOfferActive } from './offer';
 
 /** Знания помощника. Все ответы пишет Татьяна: менять цены, сроки и условия нужно только здесь. */
 export type TopicId =
-  | 'price' | 'includes' | 'time' | 'pay' | 'budget' | 'support' | 'guarantee' | 'cases'
+  | 'audit' | 'price' | 'includes' | 'time' | 'pay' | 'budget' | 'support' | 'guarantee' | 'cases'
   | 'services' | 'content' | 'creative' | 'refuse';
 
 export type Topic = {
@@ -13,6 +13,11 @@ export type Topic = {
 };
 
 export const TOPICS: Record<TopicId, Topic> = {
+  audit: {
+    question: 'Что я получу на бесплатном аудите?',
+    answer: () => ['За 2 рабочих дня: список ошибок сайта и рекламы, запросы ваших клиентов и расчёт бюджета.', 'Это останется у вас, даже если не закажете настройку.', 'Чтобы получить аудит, нажмите «Свой вопрос или заявка».'],
+    next: ['price', 'includes', 'guarantee'],
+  },
   price: {
     question: 'Сколько стоит настройка Директа?',
     answer: () => isOfferActive()
@@ -32,7 +37,7 @@ export const TOPICS: Record<TopicId, Topic> = {
   },
   pay: {
     question: 'Как проходит оплата?',
-    answer: () => ['Настройка Директа оплачивается полностью до начала работы.', 'Сначала бесплатный аудит: вы увидите, что нужно сделать, и решите, начинать ли.'],
+    answer: () => ['Настройка Директа оплачивается полностью до начала работы.', 'Если не запустим рекламу за 2 недели после оплаты и доступов, вернём всю сумму.', 'А начинаем с бесплатного аудита.'],
     next: ['includes', 'time', 'guarantee'],
   },
   budget: {
@@ -46,8 +51,8 @@ export const TOPICS: Record<TopicId, Topic> = {
     next: ['price', 'budget', 'guarantee'],
   },
   guarantee: {
-    question: 'Вы гарантируете заявки?',
-    answer: () => ['Мы отвечаем за свою работу: точные запросы, понятные объявления, настроенный учёт заявок. Неделю после запуска следим за рекламой и сами вносим правки.', 'Точное число заявок заранее не обещаем, это было бы нечестно. Зато вы видите каждую заявку в Метрике.'],
+    question: 'Какие гарантии?',
+    answer: () => ['Гарантируем запуск: если не запустим рекламу за 2 недели после оплаты и доступов, вернём всю сумму.', 'Отвечаем и за качество: точные запросы, понятные объявления, настроенный учёт заявок. Неделю после запуска следим за рекламой и сами вносим правки.', 'Точное число заявок заранее не обещаем, это было бы нечестно. Зато вы видите каждую заявку в Метрике.'],
     next: ['cases', 'budget', 'includes'],
   },
   cases: {
@@ -80,5 +85,5 @@ export const TOPICS: Record<TopicId, Topic> = {
   },
 };
 
-export const START_DIRECT: TopicId[] = ['price', 'includes', 'time', 'cases', 'guarantee', 'services'];
+export const START_DIRECT: TopicId[] = ['audit', 'price', 'includes', 'time', 'guarantee', 'cases', 'services'];
 export const START_SITE: TopicId[] = ['services', 'content', 'creative', 'price', 'cases', 'refuse'];
