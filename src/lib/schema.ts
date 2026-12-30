@@ -22,20 +22,17 @@ export function getRootSchema() {
         image: `${SITE_URL}/aiutante-logo-brand.png`,
         description:
           'Внедряем искусственный интеллект в бизнес: ИИ-продавцы 24/7, контекстный трафик, фото и видео, виртуальная примерка одежды.',
-        telephone: '+39 334 312 5173',
         sameAs: [
           'https://t.me/tatyDos',
         ],
         contactPoint: [
           {
             '@type': 'ContactPoint',
-            telephone: '+39 334 312 5173',
             contactType: 'customer support',
             availableLanguage: ['Russian', 'English', 'Italian'],
           },
           {
             '@type': 'ContactPoint',
-            telephone: '+39 334 312 5173',
             contactType: 'sales',
             availableLanguage: ['Russian', 'English', 'Italian'],
           },

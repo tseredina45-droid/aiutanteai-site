@@ -161,7 +161,7 @@ export function Assistant() {
 
             {mode === 'form' && (
               <form data-anchor onSubmit={onSubmit} noValidate className="space-y-3 rounded-2xl border border-slate-200 p-4">
-                <p className="text-[15px] font-bold text-[#03103b]">Передам нашему специалисту, он ответит лично</p>
+                <p className="text-[15px] font-bold text-[#03103b]">Передам нашему специалисту по рекламе Татьяне, она ответит лично</p>
                 <label className="block text-sm font-bold text-[#03103b]">Ваш вопрос или задача
                   <textarea name="task" rows={3} maxLength={500} className={`${input} mt-1 py-2 font-normal`} />
                 </label>
@@ -184,8 +184,8 @@ export function Assistant() {
 
             {mode === 'sent' && (
               <div className={bot} data-anchor>
-                <p className="font-bold">Спасибо! Заявка у нашего специалиста.</p>
-                <p>Он посмотрит её и свяжется с вами по указанному номеру.</p>
+                <p className="font-bold">Спасибо! Заявку получила наш специалист по рекламе Татьяна.</p>
+                <p>Она посмотрит её и свяжется с вами по указанному номеру.</p>
                 <button type="button" onClick={() => setMode('chat')} className="font-bold text-[#0059c9] underline">Спросить ещё</button>
               </div>
             )}

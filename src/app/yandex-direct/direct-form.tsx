@@ -53,7 +53,7 @@ export function DirectForm() {
     return (
       <div className="yd-form" role="status">
         <h3>{name ? `${name}, спасибо! Заявка у меня` : 'Спасибо! Заявка у меня'}</h3>
-        <p className="yd-ok">Это Татьяна, Aiutante AI. Посмотрю вашу заявку и свяжусь с вами по указанному номеру.</p>
+        <p className="yd-ok">Это Татьяна, специалист по рекламе Aiutante AI. Посмотрю вашу заявку и свяжусь с вами по указанному номеру.</p>
         <p className="yd-ok">Чтобы быстрее подготовить аудит, пришлите ссылку на ваш сайт:</p>
         <div className="yd-b">
           <a className="yd-btn" href={`${SITE_CONFIG.messengers.telegram}?text=${hello}`} target="_blank" rel="noopener noreferrer">Telegram</a>
