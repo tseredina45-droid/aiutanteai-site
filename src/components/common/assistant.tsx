@@ -90,10 +90,10 @@ export function Assistant() {
         setMode('sent');
         return;
       }
-      setError('Заявка не отправилась. Напишите Татьяне в Telegram или WhatsApp.');
+      setError('Заявка не отправилась. Напишите нам в Telegram или WhatsApp.');
     } catch (err) {
       console.error('Ошибка отправки заявки из чата:', err);
-      setError('Заявка не отправилась. Напишите Татьяне в Telegram или WhatsApp.');
+      setError('Заявка не отправилась. Напишите нам в Telegram или WhatsApp.');
     } finally {
       setSending(false);
     }
@@ -123,7 +123,7 @@ export function Assistant() {
           ref={panel}
           tabIndex={-1}
           role="dialog"
-          aria-label="Аютанте Эй-Ай, помощник Татьяны"
+          aria-label="Аютанте Эй-Ай, помощник Aiutante AI"
           className="fixed inset-x-3 bottom-[84px] top-[72px] z-[60] mx-auto flex max-w-[400px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl outline-none sm:left-auto sm:right-4 sm:top-auto sm:mx-0 sm:h-[min(600px,calc(100dvh-110px))] sm:w-[400px]"
         >
           <div className="flex items-center gap-3 border-b border-slate-200 px-4 py-3">
@@ -138,7 +138,7 @@ export function Assistant() {
 
           <div ref={log} className="relative flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4" aria-live="polite">
             <div className={bot} data-anchor>
-              <p>Здравствуйте! Меня зовут Аютанте Эй-Ай, я попугай-помощник Татьяны. Выберите вопрос, и я расскажу о ценах, сроках и работах.</p>
+              <p>Здравствуйте! Меня зовут Аютанте Эй-Ай, я попугай-помощник. Выберите вопрос, и я расскажу о ценах, сроках и работах.</p>
             </div>
             {messages.map((m, i) => m.from === 'client' ? (
               <p key={i} data-anchor className="ml-auto w-fit max-w-[88%] rounded-2xl rounded-tr-md bg-[#0f7a3d] px-4 py-2.5 text-[15px] leading-snug text-white">{m.lines[0]}</p>
@@ -161,7 +161,7 @@ export function Assistant() {
 
             {mode === 'form' && (
               <form data-anchor onSubmit={onSubmit} noValidate className="space-y-3 rounded-2xl border border-slate-200 p-4">
-                <p className="text-[15px] font-bold text-[#03103b]">Передам Татьяне, она ответит лично</p>
+                <p className="text-[15px] font-bold text-[#03103b]">Передам нашему специалисту, он ответит лично</p>
                 <label className="block text-sm font-bold text-[#03103b]">Ваш вопрос или задача
                   <textarea name="task" rows={3} maxLength={500} className={`${input} mt-1 py-2 font-normal`} />
                 </label>
@@ -184,8 +184,8 @@ export function Assistant() {
 
             {mode === 'sent' && (
               <div className={bot} data-anchor>
-                <p className="font-bold">Спасибо! Заявка у Татьяны.</p>
-                <p>Она посмотрит её и свяжется с вами по указанному номеру.</p>
+                <p className="font-bold">Спасибо! Заявка у нашего специалиста.</p>
+                <p>Он посмотрит её и свяжется с вами по указанному номеру.</p>
                 <button type="button" onClick={() => setMode('chat')} className="font-bold text-[#0059c9] underline">Спросить ещё</button>
               </div>
             )}
