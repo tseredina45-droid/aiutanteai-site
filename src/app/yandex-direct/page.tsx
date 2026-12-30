@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { constructMetadata } from '@/lib/seo';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { DirectForm } from './direct-form';
+import { FormParrot } from './flight';
 import { Offer } from './offer';
 import './yandex-direct.css';
 
@@ -26,6 +27,7 @@ export default function YandexDirectPage() {
     <p>Показываем вашу рекламу тем, кто уже ищет вашу услугу. Начнём с бесплатного аудита.</p>
     <Offer />
     <div className="yd-b"><a className="yd-btn" href="#form">Получить бесплатный аудит</a><a className="yd-btn yd-alt" href="https://t.me/tatyDos" target="_blank" rel="noopener">Написать в Telegram</a>
+      <a className="yd-say yd-invite" href="#form">Полетели за бесплатным аудитом?</a>
       {/* Фирменный попугай на жёрдочке справа от цены */}
       <picture className="yd-parrot">
         <source media="(prefers-reduced-motion: reduce)" srcSet="/images/parrot.webp" />
@@ -100,7 +102,10 @@ export default function YandexDirectPage() {
         <a className="yd-btn yd-alt" href={SITE_CONFIG.messengers.telegram} target="_blank" rel="noopener noreferrer">Telegram</a>
       </div>
     </div>
-    <DirectForm />
+    <div className="yd-formcol">
+      <FormParrot />
+      <DirectForm />
+    </div>
   </div></section>
   <footer className="yd-foot"><div className="yd-w">
     <span>Aiutante AI</span>

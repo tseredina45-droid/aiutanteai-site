@@ -40,6 +40,7 @@ export function DirectForm() {
         setName(String(form.get('name') || '').trim().slice(0, 40));
         setStatus('ok');
         reachGoal('lead_sent');
+        window.dispatchEvent(new Event('yd-lead'));
         return;
       }
     } catch (err) {
