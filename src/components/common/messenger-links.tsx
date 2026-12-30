@@ -1,3 +1,6 @@
+'use client';
+
+import { usePathname } from 'next/navigation';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 function WhatsAppIcon({ className }: { className?: string }) {
@@ -39,9 +42,12 @@ export function MessengerLinks() {
 
 /** Круглые кнопки справа на всех страницах. Подняты, потому что нижний правый угол занимает значок Netlify */
 export function MessengerFloating() {
+  // На странице рекламы Директа оставляем только Telegram
+  const isDirect = usePathname() === '/yandex-direct';
+  const links = isDirect ? LINKS.filter((l) => l.label === 'Telegram') : LINKS;
   return (
     <div className="fixed bottom-24 right-4 z-40 flex flex-col gap-3">
-      {LINKS.map(({ label, href, Icon, color }) => (
+      {links.map(({ label, href, Icon, color }) => (
         <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className={`flex h-12 w-12 items-center justify-center rounded-full text-white shadow-lg transition-colors ${color}`}>
           <Icon className="h-6 w-6" />
         </a>

@@ -98,7 +98,6 @@ export default function YandexDirectPage() {
       <p>За 2 рабочих дня пришлём список ошибок, запросы ваших клиентов и расчёт бюджета.</p>
       <div className="yd-b">
         <a className="yd-btn yd-alt" href={SITE_CONFIG.messengers.telegram} target="_blank" rel="noopener noreferrer">Telegram</a>
-        <a className="yd-btn yd-alt" href={SITE_CONFIG.messengers.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
       </div>
     </div>
     <DirectForm />

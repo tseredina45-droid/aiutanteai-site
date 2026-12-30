@@ -90,10 +90,10 @@ export function Assistant() {
         setMode('sent');
         return;
       }
-      setError('Заявка не отправилась. Напишите нам в Telegram или WhatsApp.');
+      setError(isDirect ? 'Заявка не отправилась. Напишите нам в Telegram.' : 'Заявка не отправилась. Напишите нам в Telegram или WhatsApp.');
     } catch (err) {
       console.error('Ошибка отправки заявки из чата:', err);
-      setError('Заявка не отправилась. Напишите нам в Telegram или WhatsApp.');
+      setError(isDirect ? 'Заявка не отправилась. Напишите нам в Telegram.' : 'Заявка не отправилась. Напишите нам в Telegram или WhatsApp.');
     } finally {
       setSending(false);
     }
@@ -111,7 +111,7 @@ export function Assistant() {
           onClick={() => setOpen(true)}
           aria-label="Задать вопрос помощнику"
           title="Задать вопрос помощнику"
-          className="fixed right-3 bottom-[216px] z-40 h-14 w-14 overflow-hidden rounded-full border-2 border-[#0f7a3d] bg-[#e2f0ff] shadow-lg"
+          className={`fixed right-3 z-40 ${isDirect ? 'bottom-[156px]' : 'bottom-[216px]'} h-14 w-14 overflow-hidden rounded-full border-2 border-[#0f7a3d] bg-[#e2f0ff] shadow-lg`}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={FACE} alt="" width={56} height={56} className="h-full w-full object-cover" />

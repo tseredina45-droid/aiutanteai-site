@@ -46,7 +46,7 @@ export function DirectForm() {
       console.error('Ошибка отправки заявки:', err);
     }
     setStatus('error');
-    setError('Заявка не отправилась. Напишите нам в Telegram или WhatsApp.');
+    setError('Заявка не отправилась. Напишите нам в Telegram.');
   };
 
   if (status === 'ok') {
@@ -57,7 +57,6 @@ export function DirectForm() {
         <p className="yd-ok">Чтобы быстрее подготовить аудит, пришлите ссылку на ваш сайт:</p>
         <div className="yd-b">
           <a className="yd-btn" href={`${SITE_CONFIG.messengers.telegram}?text=${hello}`} target="_blank" rel="noopener noreferrer">Telegram</a>
-          <a className="yd-btn yd-alt" href={`${SITE_CONFIG.messengers.whatsapp}?text=${hello}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
         </div>
       </div>
     );
