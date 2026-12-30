@@ -128,9 +128,12 @@
 .yd-land.yd-away>*,.yd-land.yd-flying>*{opacity:0}
 .yd-land.yd-away .yd-say,.yd-land.yd-flying .yd-say{transform:translateX(12px)}
 .yd-bird{position:fixed;left:0;top:0;z-index:45;pointer-events:none;will-change:transform}
-.yd-bird img{display:block;width:clamp(210px,26vw,330px);height:auto}
+.yd-bird img{display:block;width:clamp(250px,32vw,420px);height:auto}
 .yd .yd-invite{display:none}
 @media(min-width:1001px){.yd .yd-invite{display:block;position:absolute;right:232px;top:104px;width:190px;font-size:16px}}
 .yd-voice{display:block;min-height:32px;margin-top:4px;padding:0;border:0;background:none;color:#fff;font:inherit;font-size:15px;font-weight:600;text-decoration:underline;cursor:pointer}
 .yd-voice:focus-visible{outline:3px solid #7db4ff;outline-offset:3px;border-radius:4px}
 .yd-land.yd-away .yd-voice,.yd-land.yd-flying .yd-voice{visibility:hidden}
+.yd-perch{position:relative}
+.yd-perch img.yd-talk{position:absolute;inset:0}
+.yd-feather{position:fixed;left:0;top:0;z-index:44;width:14px;height:auto;pointer-events:none}

@@ -9,6 +9,7 @@ import * as React from 'react';
  */
 let audio: AudioContext | null = null;
 let voice: Promise<AudioBuffer> | null = null;
+let talk: Promise<Blob> | null = null;
 
 /** Звук разрешён браузером только после нажатия, поэтому включаем его прямо в обработчике */
 function prepareVoice() {
@@ -18,20 +19,52 @@ function prepareVoice() {
     const ctx = audio;
     voice = voice || fetch('/audio/parrot.mp3').then((r) => r.arrayBuffer()).then((b) => ctx.decodeAudioData(b));
     voice.catch(() => { voice = null; });
+    talk = talk || fetch('/images/parrot-talk.webp').then((r) => r.blob());
+    talk.catch(() => { talk = null; });
   } catch { /* без звука тоже всё работает */ }
 }
 
-function speak() {
+/** Голос и движение клюва стартуют вместе. Новая ссылка каждый раз нужна, чтобы анимация шла с начала */
+async function speak(show: (src: string | null) => void) {
   const ctx = audio;
   if (!ctx || !voice) return;
-  voice.then((buffer) => {
+  try {
+    const [buffer, blob] = await Promise.all([voice, talk]);
     const source = ctx.createBufferSource();
     const gain = ctx.createGain();
     gain.gain.value = 0.5;
     source.buffer = buffer;
     source.connect(gain).connect(ctx.destination);
+    if (blob) {
+      const url = URL.createObjectURL(blob);
+      const image = new Image();
+      image.src = url;
+      await image.decode().catch(() => {});
+      show(url);
+      window.setTimeout(() => { show(null); URL.revokeObjectURL(url); }, buffer.duration * 1000 + 250);
+    }
     source.start();
-  }).catch(() => {});
+  } catch { /* без звука тоже всё работает */ }
+}
+
+/** Лёгкое перо, которое отстаёт от попугая и плавно падает */
+function dropFeather(x: number, y: number, index: number) {
+  const img = document.createElement('img');
+  img.src = index % 2 ? '/images/feather-blue.webp' : '/images/feather-red.webp';
+  img.alt = '';
+  img.className = 'yd-feather';
+  document.body.appendChild(img);
+  const side = index % 2 ? 1 : -1;
+  const at = (dx: number, dy: number, deg: number) => `translate(${x + dx}px, ${y + dy}px) rotate(${deg}deg)`;
+  img.animate(
+    [
+      { transform: at(0, 0, 60 * side), opacity: 0 },
+      { transform: at(26 * side, 40, 100 * side), opacity: 0.95, offset: 0.2 },
+      { transform: at(-18 * side, 110, 50 * side), opacity: 0.9, offset: 0.55 },
+      { transform: at(22 * side, 190, 110 * side), opacity: 0 },
+    ],
+    { duration: 1900 + index * 120, easing: 'ease-in-out' }
+  ).onfinish = () => img.remove();
 }
 
 export function FormParrot() {
@@ -39,6 +72,7 @@ export function FormParrot() {
   const bird = React.useRef<HTMLDivElement>(null);
   const [state, setState] = React.useState<'away' | 'flying' | 'landed'>('away');
   const [sent, setSent] = React.useState(false);
+  const [talking, setTalking] = React.useState<string | null>(null);
 
   React.useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -71,6 +105,7 @@ export function FormParrot() {
       const time = fromHero ? 2000 : 1300;
       let x = x0;
       let y = y0;
+      let feathers = 0;
 
       const step = (now: number) => {
         const t = Math.min(1, (now - begin) / time);
@@ -84,11 +119,12 @@ export function FormParrot() {
         const dive = -34 * Math.sin(Math.min(1, t * 1.15) * Math.PI) + 24 * Math.max(0, (t - 0.8) / 0.2);
         x = nx; y = ny;
         if (bird.current) bird.current.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) rotate(${dive}deg)`;
+        if (feathers < 6 && t > 0.08 + feathers * 0.13) dropFeather(x + 50, y, feathers++);
         const arrived = Math.abs(r.top + r.height * 0.55 - ty) < 2;
         if (t < 1 || (!arrived && now - begin < 5000)) frame = requestAnimationFrame(step);
         else {
           set('landed');
-          if (fromHero && !spoken) { spoken = true; speak(); }
+          if (fromHero && !spoken) { spoken = true; void speak(setTalking); }
           if (hero) hero.style.visibility = '';
         }
       };
@@ -126,14 +162,16 @@ export function FormParrot() {
       <div className={`yd-land yd-${state}`}>
         <div className="yd-say">
           {sent ? 'Заявка принята!' : 'Оставляйте заявку! Аудит бесплатно'}
-          {!sent && <button type="button" className="yd-voice" onClick={() => { prepareVoice(); speak(); }}>Послушать</button>}
+          {!sent && <button type="button" className="yd-voice" disabled={Boolean(talking)} onClick={() => { prepareVoice(); void speak(setTalking); }}>Послушать</button>}
         </div>
         <div ref={perch} className="yd-perch">
           <picture>
             <source media="(prefers-reduced-motion: reduce)" srcSet="/images/parrot-sit.webp" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/parrot-sit-anim.webp" width={211} height={295} alt="" loading="lazy" />
+            <img src="/images/parrot-sit-anim.webp" width={211} height={295} alt="" loading="lazy" style={{ visibility: talking ? 'hidden' : undefined }} />
           </picture>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {talking && <img src={talking} width={211} height={295} alt="" className="yd-talk" />}
         </div>
       </div>
       {state === 'flying' && (
