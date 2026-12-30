@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { MessengerFloating } from '@/components/common/messenger-links';
+import { Assistant } from '@/components/common/assistant';
 import { Metrika } from '@/components/common/metrika';
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import { GeistSans } from 'geist/font/sans';
@@ -106,6 +107,7 @@ export default function RootLayout({
             {children}
           </div>
           <MessengerFloating />
+          <Assistant />
           <Metrika />
         </I18nProvider>
 

@@ -1,16 +1,14 @@
 'use client';
 
 import * as React from 'react';
+import { isOfferActive } from '@/lib/offer';
 
-// Скидка действует по 10 января 2027 года включительно, по московскому времени.
-// После этой даты страница сама показывает обычную цену.
-const OFFER_ENDS = Date.parse('2027-01-11T00:00:00+03:00');
 
 export function Offer() {
   const [active, setActive] = React.useState(true);
 
   React.useEffect(() => {
-    const check = () => setActive(Date.now() < OFFER_ENDS);
+    const check = () => setActive(isOfferActive());
     check();
     const timer = window.setInterval(check, 60_000);
     return () => window.clearInterval(timer);
