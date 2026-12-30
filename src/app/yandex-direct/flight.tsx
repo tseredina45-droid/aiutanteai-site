@@ -4,8 +4,36 @@ import * as React from 'react';
 
 /**
  * Попугай летит к форме: по нажатию на любую кнопку с #form или когда человек сам долистал до формы.
- * Экран без нажатия не двигает. При отключённой анимации просто сидит на форме.
+ * Экран без нажатия не двигает. Голос звучит один раз и только после нажатия, если человек долистал сам, попугай молчит.
+ * При отключённой анимации просто сидит на форме.
  */
+let audio: AudioContext | null = null;
+let voice: Promise<AudioBuffer> | null = null;
+
+/** Звук разрешён браузером только после нажатия, поэтому включаем его прямо в обработчике */
+function prepareVoice() {
+  try {
+    audio = audio || new AudioContext();
+    void audio.resume();
+    const ctx = audio;
+    voice = voice || fetch('/audio/parrot.mp3').then((r) => r.arrayBuffer()).then((b) => ctx.decodeAudioData(b));
+    voice.catch(() => { voice = null; });
+  } catch { /* без звука тоже всё работает */ }
+}
+
+function speak() {
+  const ctx = audio;
+  if (!ctx || !voice) return;
+  voice.then((buffer) => {
+    const source = ctx.createBufferSource();
+    const gain = ctx.createGain();
+    gain.gain.value = 0.5;
+    source.buffer = buffer;
+    source.connect(gain).connect(ctx.destination);
+    source.start();
+  }).catch(() => {});
+}
+
 export function FormParrot() {
   const perch = React.useRef<HTMLDivElement>(null);
   const bird = React.useRef<HTMLDivElement>(null);
@@ -16,6 +44,7 @@ export function FormParrot() {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let phase: 'away' | 'flying' | 'landed' = 'away';
     let frame = 0;
+    let spoken = false;
     const set = (next: typeof phase) => { phase = next; setState(next); };
     const onSent = () => setSent(true);
     window.addEventListener('yd-lead', onSent);
@@ -59,6 +88,7 @@ export function FormParrot() {
         if (t < 1 || (!arrived && now - begin < 5000)) frame = requestAnimationFrame(step);
         else {
           set('landed');
+          if (fromHero && !spoken) { spoken = true; speak(); }
           if (hero) hero.style.visibility = '';
         }
       };
@@ -69,6 +99,7 @@ export function FormParrot() {
       const link = (e.target as Element | null)?.closest?.('a[href="#form"]');
       if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
+      if (phase === 'away') prepareVoice();
       fly(true);
       const card = document.querySelector('.yd-formcol');
       card?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -93,7 +124,10 @@ export function FormParrot() {
   return (
     <>
       <div className={`yd-land yd-${state}`}>
-        <p className="yd-say">{sent ? 'Заявка принята!' : 'Оставляйте заявку! Аудит бесплатно'}</p>
+        <div className="yd-say">
+          {sent ? 'Заявка принята!' : 'Оставляйте заявку! Аудит бесплатно'}
+          {!sent && <button type="button" className="yd-voice" onClick={() => { prepareVoice(); speak(); }}>Послушать</button>}
+        </div>
         <div ref={perch} className="yd-perch">
           <picture>
             <source media="(prefers-reduced-motion: reduce)" srcSet="/images/parrot-sit.webp" />
