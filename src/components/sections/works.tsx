@@ -11,7 +11,7 @@ const TEXT = {
     clips: { title: 'Рекламные ролики', text: 'Парфюм, мода и косметика. Сюжет, персонажей, монтаж и звук сделали без съёмок.' },
     avatar: { title: 'Аватар и фотосессия по портрету', text: 'По обычному портрету сделали серию образов и говорящее видео. Ехать в студию и вставать перед камерой не нужно.' },
     cards: { title: 'Карточки и визуалы для товара', text: 'Инфографика для маркетплейса и атмосферные кадры для соцсетей.' },
-    cap: { fashion: 'Мода, 20 секунд', portrait: 'Портрет', looks: 'Фотосессия', avatar: 'Говорящий аватар, 20 секунд', card: 'Карточка с инфографикой', scene: 'Кадр для соцсетей', dress: '1. Фото товара', sheet: '2. Модель', look: '3. Образ', video: '4. Видео', cosmetics: 'Косметика, 16 секунд', perfume: 'Парфюм, 32 секунды' },
+    cap: { fashion: 'Мода, 13 секунд', portrait: 'Портрет', looks: 'Фотосессия', avatar: 'Говорящий аватар, 20 секунд', card: 'Карточка с инфографикой', scene: 'Кадр для соцсетей', dress: '1. Фото товара', sheet: '2. Модель', look: '3. Образ', video: '4. Видео', cosmetics: 'Косметика, 16 секунд', perfume: 'Парфюм, 32 секунды' },
   },
   it: {
     title: 'I nostri lavori',
@@ -19,7 +19,7 @@ const TEXT = {
     clips: { title: 'Video pubblicitari', text: 'Profumo, moda e cosmetica. Storia, personaggi, montaggio e audio senza riprese.' },
     avatar: { title: 'Avatar e servizio fotografico da un ritratto', text: 'Da un semplice ritratto abbiamo creato una serie di look e un video parlante. Niente studio, niente telecamera.' },
     cards: { title: 'Schede e immagini prodotto', text: 'Infografiche per i marketplace e scene d’atmosfera per i social.' },
-    cap: { fashion: 'Moda, 20 secondi', portrait: 'Ritratto', looks: 'Servizio fotografico', avatar: 'Avatar parlante, 20 secondi', card: 'Scheda con infografica', scene: 'Immagine per i social', dress: '1. Foto prodotto', sheet: '2. Modella', look: '3. Look', video: '4. Video', cosmetics: 'Cosmetici, 16 secondi', perfume: 'Profumo, 32 secondi' },
+    cap: { fashion: 'Moda, 13 secondi', portrait: 'Ritratto', looks: 'Servizio fotografico', avatar: 'Avatar parlante, 20 secondi', card: 'Scheda con infografica', scene: 'Immagine per i social', dress: '1. Foto prodotto', sheet: '2. Modella', look: '3. Look', video: '4. Video', cosmetics: 'Cosmetici, 16 secondi', perfume: 'Profumo, 32 secondi' },
   },
   en: {
     title: 'Our work',
@@ -27,7 +27,7 @@ const TEXT = {
     clips: { title: 'Advertising videos', text: 'Perfume, fashion and cosmetics. Story, characters, editing and sound, with no filming.' },
     avatar: { title: 'Avatar and photo shoot from a portrait', text: 'From an ordinary portrait we made a series of looks and a talking video. No studio, no camera.' },
     cards: { title: 'Product cards and visuals', text: 'Infographics for marketplaces and atmospheric shots for social media.' },
-    cap: { fashion: 'Fashion, 20 seconds', portrait: 'Portrait', looks: 'Photo shoot', avatar: 'Talking avatar, 20 seconds', card: 'Infographic card', scene: 'Social media visual', dress: '1. Product photo', sheet: '2. Model', look: '3. Look', video: '4. Video', cosmetics: 'Cosmetics, 16 seconds', perfume: 'Perfume, 32 seconds' },
+    cap: { fashion: 'Fashion, 13 seconds', portrait: 'Portrait', looks: 'Photo shoot', avatar: 'Talking avatar, 20 seconds', card: 'Infographic card', scene: 'Social media visual', dress: '1. Product photo', sheet: '2. Model', look: '3. Look', video: '4. Video', cosmetics: 'Cosmetics, 16 seconds', perfume: 'Perfume, 32 seconds' },
   },
 };
 
@@ -54,7 +54,8 @@ function Shot({ src, w, h, caption }: { src: string; w: number; h: number; capti
 function Clip({ name, w, h, caption }: { name: string; w: number; h: number; caption: string }) {
   return (
     <figure>
-      <video controls playsInline preload="none" poster={`/images/works/${name}.webp`} width={w} height={h} className="w-full h-auto rounded-xl bg-slate-100" aria-label={caption}>
+      <video controls playsInline preload="none" poster={`/images/works/${name}.webp`} width={w}
+        style={{ aspectRatio: `${w} / ${h}` }} height={h} className="object-cover w-full h-auto rounded-xl bg-slate-100" aria-label={caption}>
         <source src={`/images/works/${name}.mp4`} type="video/mp4" />
       </video>
       <figcaption className={captionClass}>{caption}</figcaption>
@@ -75,7 +76,7 @@ export function WorksSection() {
         <Title {...t.clips} />
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
           <Clip name="perfume-video" w={600} h={1066} caption={t.cap.perfume} />
-          <Clip name="fashion-video" w={600} h={1066} caption={t.cap.fashion} />
+          <Clip name="cotton-video" w={480} h={854} caption={t.cap.fashion} />
           <Clip name="cosmetics-video" w={480} h={854} caption={t.cap.cosmetics} />
         </div>
       </div>
