@@ -26,3 +26,7 @@
 @media(max-width:820px){.cd-prices{grid-template-columns:1fr;gap:16px}}
 .cd-suit img{aspect-ratio:9/16}
 @media(max-width:820px){.cd-suit figure:last-child img{aspect-ratio:4/5;object-position:50% 45%}}
+.cd .cd-lead{margin-top:12px}
+.cd-cards{grid-template-columns:repeat(4,1fr);gap:20px}
+.cd-cards img{aspect-ratio:3/4}
+@media(max-width:820px){.cd-tall.cd-cards figure:last-child{grid-column:auto}}

@@ -46,6 +46,14 @@ export default function CardsPage() {
           <figure><img src="/images/works/card-tea-scene.webp" width={800} height={800} loading="lazy" alt="Чайный сервиз «Осень» на столе у окна" /><figcaption><strong>Сцена</strong>Товар в красивой обстановке</figcaption></figure>
           <figure><video src="/images/works/perfume-video.mp4" poster="/images/works/perfume-video.webp" controls playsInline preload="none" aria-label="Рекламный ролик духов" /><figcaption><strong>Ролик</strong>Короткое видео о товаре</figcaption></figure>
         </div>
+        <h2 className="cd-next">Разным товарам нужен разный стиль</h2>
+        <p className="cd-lead">Примеры мы сделали на придуманных товарах, чтобы показать оформление.</p>
+        <div className="cd-works cd-tall cd-cards">
+          <figure><img src="/images/works/card-mug.webp" width={900} height={1200} loading="lazy" alt="Карточка термокружки на фоне гор" /><figcaption><strong>Для дома и поездок</strong>Термокружка</figcaption></figure>
+          <figure><img src="/images/works/card-cream.webp" width={900} height={1200} loading="lazy" alt="Карточка крема для лица с абрикосами" /><figcaption><strong>Косметика</strong>Крем для лица</figcaption></figure>
+          <figure><img src="/images/works/card-toy.webp" width={900} height={1200} loading="lazy" alt="Карточка деревянной радуги" /><figcaption><strong>Детские товары</strong>Радуга из дерева</figcaption></figure>
+          <figure><img src="/images/works/card-lamp.webp" width={900} height={1200} loading="lazy" alt="Карточка настольной лампы" /><figcaption><strong>Свет и интерьер</strong>Лампа без провода</figcaption></figure>
+        </div>
       </div></section>
 
       <section className="yd-s"><div className="yd-w">
