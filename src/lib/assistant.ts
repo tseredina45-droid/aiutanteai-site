@@ -3,7 +3,7 @@ import { isOfferActive } from './offer';
 /** Знания помощника. Все ответы пишет Татьяна: менять цены, сроки и условия нужно только здесь. */
 export type TopicId =
   | 'audit' | 'price' | 'includes' | 'time' | 'pay' | 'budget' | 'support' | 'guarantee' | 'cases'
-  | 'services' | 'content' | 'creative' | 'cards' | 'cardsNeed' | 'fit' | 'fitNeed' | 'fitMonth' | 'fitFree' | 'refuse';
+  | 'services' | 'content' | 'creative' | 'cards' | 'cardsNeed' | 'fit' | 'fitNeed' | 'fitMonth' | 'fitFree' | 'fitPrice' | 'refuse';
 
 export type Topic = {
   question: string;
@@ -93,23 +93,28 @@ export const TOPICS: Record<TopicId, Topic> = {
     question: 'Как работает примерка одежды?',
     answer: () => ['Вы присылаете фото вещи. Мы создаём модель, показываем на ней одежду и, если нужно, делаем ролик.', 'Студия, фотограф и живая модель не нужны.'],
     link: { href: '/primerka', label: 'Посмотреть пример' },
-    next: ['fitMonth', 'fitNeed', 'creative'],
+    next: ['fitPrice', 'fitMonth', 'fitNeed'],
   },
   fitNeed: {
     question: 'Какие фото одежды нужны?',
     answer: () => ['Чёткие фото спереди и сзади при хорошем свете: на вешалке, манекене или человеке.', 'Если есть узор, вышивка или необычная ткань, снимите их крупно.'],
-    next: ['creative', 'fit', 'services'],
+    next: ['fitPrice', 'fitFree', 'fit'],
   },
   fitMonth: {
     question: 'Можете вести контент с моделью каждый месяц?',
-    answer: () => ['Да. Создаём модель вашего бренда, надеваем на неё новые вещи, готовим фото, видео и тексты и сами публикуем по плану.', 'От вас нужны фото новинок. Стоимость зависит от числа публикаций и видео.'],
+    answer: () => ['Да. Создаём модель вашего бренда, надеваем на неё новые вещи, готовим фото, видео и тексты и сами публикуем по плану.', 'От вас нужны фото новинок. Цена от 19 900 ₽ в месяц.'],
     link: { href: '/primerka', label: 'Посмотреть примеры' },
-    next: ['fitNeed', 'content', 'creative'],
+    next: ['fitPrice', 'fitNeed', 'fitFree'],
   },
   fitFree: {
     question: 'Как получить бесплатную картинку?',
     answer: () => ['Оставьте заявку со ссылкой на ваш сайт, магазин или соцсеть и пришлите фото одной вещи в Telegram.', 'Сделаем одну картинку на модели бесплатно. Предложение для магазинов и брендов, одна картинка на магазин.'],
-    next: ['fitNeed', 'fitMonth', 'creative'],
+    next: ['fitPrice', 'fitNeed', 'fitMonth'],
+  },
+  fitPrice: {
+    question: 'Сколько стоит примерка на модели?',
+    answer: () => ['Первая картинка бесплатно.', '3 вещи, 9 кадров и короткое видео: 4 900 ₽.', 'Контент на месяц с вашей моделью: от 19 900 ₽, это 8 публикаций, из них 2 видео. Тексты и размещение входят.', 'Большой каталог считаем отдельно.'],
+    next: ['fitFree', 'fitMonth', 'fitNeed'],
   },
   refuse: {
     question: 'За что вы не берётесь?',
@@ -120,5 +125,5 @@ export const TOPICS: Record<TopicId, Topic> = {
 
 export const START_DIRECT: TopicId[] = ['audit', 'price', 'includes', 'time', 'guarantee', 'cases', 'services'];
 export const START_CARDS: TopicId[] = ['cards', 'creative', 'cardsNeed', 'services', 'refuse'];
-export const START_FIT: TopicId[] = ['fitFree', 'fit', 'fitMonth', 'creative', 'fitNeed', 'cards', 'services'];
+export const START_FIT: TopicId[] = ['fitFree', 'fitPrice', 'fit', 'fitMonth', 'fitNeed', 'cards', 'services'];
 export const START_SITE: TopicId[] = ['services', 'content', 'cards', 'fit', 'creative', 'price', 'cases', 'refuse'];
