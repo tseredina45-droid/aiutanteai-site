@@ -5,11 +5,30 @@ import { submitLeadAction } from '@/server/actions/leads';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { reachGoal } from '@/components/common/metrika';
 
-export function DirectForm() {
+type FormText = {
+  service: string;
+  field: string;
+  button: string;
+  hello: string;
+  role: string;
+  next: string;
+};
+
+const DIRECT: FormText = {
+  service: 'Настройка Яндекс Директа. Бизнес',
+  field: 'Чем занимается ваш бизнес?',
+  button: 'Получить бесплатный аудит',
+  hello: 'Здравствуйте! Оставил(а) заявку на настройку Директа. Мой сайт: ',
+  role: 'специалист по рекламе Aiutante AI',
+  next: 'Чтобы быстрее подготовить аудит, пришлите ссылку на ваш сайт:',
+};
+
+/** Форма рекламных страниц. Без параметров работает для Директа */
+export function DirectForm({ text = DIRECT }: { text?: FormText }) {
   const [status, setStatus] = React.useState<'idle' | 'sending' | 'ok' | 'error'>('idle');
   const [error, setError] = React.useState('');
   const [name, setName] = React.useState('');
-  const hello = encodeURIComponent('Здравствуйте! Оставил(а) заявку на настройку Директа. Мой сайт: ');
+  const hello = encodeURIComponent(text.hello);
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -29,7 +48,7 @@ export function DirectForm() {
     const lead = new FormData();
     lead.append('name', String(form.get('name') || '').trim().slice(0, 100));
     lead.append('phone', phone);
-    lead.append('message', `Настройка Яндекс Директа. Бизнес: ${String(form.get('business') || '').trim().slice(0, 500) || 'не указан'}`);
+    lead.append('message', `${text.service}: ${String(form.get('business') || '').trim().slice(0, 500) || 'не указан'}`);
     lead.append('agreeToPolicy', 'true');
     lead.append('website', String(form.get('website') || ''));
 
@@ -54,8 +73,8 @@ export function DirectForm() {
     return (
       <div className="yd-form" role="status">
         <h3>{name ? `${name}, спасибо! Заявка у меня` : 'Спасибо! Заявка у меня'}</h3>
-        <p className="yd-ok">Это Татьяна, специалист по рекламе Aiutante AI. Посмотрю вашу заявку и свяжусь с вами по указанному номеру.</p>
-        <p className="yd-ok">Чтобы быстрее подготовить аудит, пришлите ссылку на ваш сайт:</p>
+        <p className="yd-ok">Это Татьяна, {text.role}. Посмотрю вашу заявку и свяжусь с вами по указанному номеру.</p>
+        <p className="yd-ok">{text.next}</p>
         <div className="yd-b">
           <a className="yd-btn" href={`${SITE_CONFIG.messengers.telegram}?text=${hello}`} target="_blank" rel="noopener noreferrer">Telegram</a>
         </div>
@@ -75,7 +94,7 @@ export function DirectForm() {
         <input className="yd-i" id="yd-phone" name="phone" type="tel" autoComplete="tel" placeholder="+7" required />
       </div>
       <div>
-        <label className="yd-l" htmlFor="yd-business">Чем занимается ваш бизнес?</label>
+        <label className="yd-l" htmlFor="yd-business">{text.field}</label>
         <input className="yd-i" id="yd-business" name="business" />
       </div>
       <label className="yd-c">
@@ -84,7 +103,7 @@ export function DirectForm() {
       </label>
       {status === 'error' && <p className="yd-err" role="alert">{error}</p>}
       <button type="submit" disabled={status === 'sending'}>
-        {status === 'sending' ? 'Отправляем…' : 'Получить бесплатный аудит'}
+        {status === 'sending' ? 'Отправляем…' : text.button}
       </button>
     </form>
   );

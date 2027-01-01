@@ -1,6 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
+import { isRuPage } from '@/lib/ru-pages';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 function WhatsAppIcon({ className }: { className?: string }) {
@@ -42,9 +43,9 @@ export function MessengerLinks() {
 
 /** Круглые кнопки справа на всех страницах. Подняты, потому что нижний правый угол занимает значок Netlify */
 export function MessengerFloating() {
-  // На странице рекламы Директа оставляем только Telegram
-  const isDirect = usePathname() === '/yandex-direct';
-  const links = isDirect ? LINKS.filter((l) => l.label === 'Telegram') : LINKS;
+  // На рекламных страницах для России оставляем только Telegram
+  const ruPage = isRuPage(usePathname());
+  const links = ruPage ? LINKS.filter((l) => l.label === 'Telegram') : LINKS;
   return (
     <div className="fixed bottom-24 right-4 z-40 flex flex-col gap-3">
       {links.map(({ label, href, Icon, color }) => (

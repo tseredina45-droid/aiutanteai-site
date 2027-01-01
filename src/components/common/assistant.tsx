@@ -6,7 +6,8 @@ import { usePathname } from 'next/navigation';
 import { useI18n } from '@/i18n';
 import { submitLeadAction } from '@/server/actions/leads';
 import { reachGoal } from '@/components/common/metrika';
-import { START_DIRECT, START_SITE, TOPICS, TopicId } from '@/lib/assistant';
+import { isRuPage } from '@/lib/ru-pages';
+import { START_CARDS, START_DIRECT, START_FIT, START_SITE, TOPICS, TopicId } from '@/lib/assistant';
 
 type Message = { from: 'bot' | 'client'; lines: string[]; link?: { href: string; label: string } };
 
@@ -18,7 +19,7 @@ export function Assistant() {
   const pathname = usePathname();
   const { language } = useI18n();
   const isDirect = pathname === '/yandex-direct';
-  const start = isDirect ? START_DIRECT : START_SITE;
+  const start = isDirect ? START_DIRECT : pathname === '/cards' ? START_CARDS : pathname === '/primerka' ? START_FIT : START_SITE;
 
   const [open, setOpen] = React.useState(false);
   const [messages, setMessages] = React.useState<Message[]>([]);
@@ -56,7 +57,7 @@ export function Assistant() {
   }
 
   // Ответы пока только на русском
-  if (language !== 'ru' && !isDirect) return null;
+  if (language !== 'ru' && !isRuPage(pathname)) return null;
 
   const ask = (id: TopicId) => {
     const topic = TOPICS[id];
