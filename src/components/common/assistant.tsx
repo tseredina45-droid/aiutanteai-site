@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useI18n } from '@/i18n';
 import { submitLeadAction } from '@/server/actions/leads';
+import { isShopLink, SHOP_LINK_ERROR } from '@/lib/shop-link';
 import { reachGoal } from '@/components/common/metrika';
 import { isRuPage } from '@/lib/ru-pages';
 import { START_CARDS, START_DIRECT, START_FIT, START_SITE, TOPICS, TopicId } from '@/lib/assistant';
@@ -19,6 +20,9 @@ export function Assistant() {
   const pathname = usePathname();
   const { language } = useI18n();
   const isDirect = pathname === '/yandex-direct';
+  const ruPage = isRuPage(pathname);
+  // За бесплатной картинкой без ссылки на магазин не записываем
+  const needLink = pathname === '/primerka';
   const start = isDirect ? START_DIRECT : pathname === '/cards' ? START_CARDS : pathname === '/primerka' ? START_FIT : START_SITE;
 
   const [open, setOpen] = React.useState(false);
@@ -57,7 +61,7 @@ export function Assistant() {
   }
 
   // Ответы пока только на русском
-  if (language !== 'ru' && !isRuPage(pathname)) return null;
+  if (language !== 'ru' && !ruPage) return null;
 
   const ask = (id: TopicId) => {
     const topic = TOPICS[id];
@@ -73,13 +77,15 @@ export function Assistant() {
     const form = new FormData(e.currentTarget);
     const phone = String(form.get('phone') || '').trim();
     if (phone.replace(/\D/g, '').length < 10 || !/^[\d\s+\-()]+$/.test(phone)) return setError('Проверьте номер телефона: нужно не меньше 10 цифр.');
+    const link = String(form.get('link') || '').trim();
+    if (needLink && !isShopLink(link)) return setError(SHOP_LINK_ERROR);
     if (!form.get('agree')) return setError('Отметьте согласие на обработку данных.');
     const lead = new FormData();
     lead.append('name', String(form.get('name') || '').trim().slice(0, 100));
     lead.append('phone', phone);
     const task = String(form.get('task') || '').trim().slice(0, 500) || 'не описана';
     const read = asked.map((id) => TOPICS[id].question).join(' / ').slice(0, 400);
-    lead.append('message', `Из чата с попугаем Аютанте Эй-Ай. Задача: ${task}${read ? `. Спрашивал: ${read}` : ''}`);
+    lead.append('message', `Из чата с попугаем Аютанте Эй-Ай. Задача: ${task}${link ? `. Ссылка: ${link}` : ''}${read ? `. Спрашивал: ${read}` : ''}`);
     lead.append('agreeToPolicy', 'true');
     lead.append('website', String(form.get('website') || ''));
     setError('');
@@ -91,10 +97,10 @@ export function Assistant() {
         setMode('sent');
         return;
       }
-      setError(isDirect ? 'Заявка не отправилась. Напишите нам в Telegram.' : 'Заявка не отправилась. Напишите нам в Telegram или WhatsApp.');
+      setError(ruPage ? 'Заявка не отправилась. Напишите нам в Telegram.' : 'Заявка не отправилась. Напишите нам в Telegram или WhatsApp.');
     } catch (err) {
       console.error('Ошибка отправки заявки из чата:', err);
-      setError(isDirect ? 'Заявка не отправилась. Напишите нам в Telegram.' : 'Заявка не отправилась. Напишите нам в Telegram или WhatsApp.');
+      setError(ruPage ? 'Заявка не отправилась. Напишите нам в Telegram.' : 'Заявка не отправилась. Напишите нам в Telegram или WhatsApp.');
     } finally {
       setSending(false);
     }
@@ -112,7 +118,7 @@ export function Assistant() {
           onClick={() => setOpen(true)}
           aria-label="Задать вопрос помощнику"
           title="Задать вопрос помощнику"
-          className={`fixed right-3 z-40 ${isDirect ? 'bottom-[156px]' : 'bottom-[216px]'} h-14 w-14 overflow-hidden rounded-full border-2 border-[#0f7a3d] bg-[#e2f0ff] shadow-lg`}
+          className={`fixed right-3 z-40 ${ruPage ? 'bottom-[156px]' : 'bottom-[216px]'} h-14 w-14 overflow-hidden rounded-full border-2 border-[#0f7a3d] bg-[#e2f0ff] shadow-lg`}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={FACE} alt="" width={56} height={56} className="h-full w-full object-cover" />
@@ -172,6 +178,11 @@ export function Assistant() {
                 <label className="block text-sm font-bold text-[#03103b]">Телефон
                   <input name="phone" type="tel" autoComplete="tel" maxLength={25} placeholder="+7 900 000-00-00" className={`${input} mt-1 h-12 font-normal`} />
                 </label>
+                {needLink && (
+                  <label className="block text-sm font-bold text-[#03103b]">Ссылка на сайт или соцсеть магазина
+                    <input name="link" inputMode="url" autoCapitalize="none" maxLength={300} placeholder="t.me/vash_magazin или site.ru" className={`${input} mt-1 h-12 font-normal`} />
+                  </label>
+                )}
                 <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute left-[-9999px]" />
                 <label className="flex gap-2 text-sm leading-snug text-slate-700">
                   <input name="agree" type="checkbox" className="mt-0.5 h-5 w-5 flex-none" />

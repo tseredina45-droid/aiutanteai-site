@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { submitLeadAction } from '@/server/actions/leads';
 import { SITE_CONFIG } from '@/lib/site-config';
+import { isShopLink, SHOP_LINK_ERROR } from '@/lib/shop-link';
 import { reachGoal } from '@/components/common/metrika';
 
 type FormText = {
@@ -12,6 +13,8 @@ type FormText = {
   hello: string;
   role: string;
   next: string;
+  /** Подпись обязательного поля со ссылкой. Без неё поле не показывается */
+  link?: string;
 };
 
 const DIRECT: FormText = {
@@ -39,6 +42,12 @@ export function DirectForm({ text = DIRECT }: { text?: FormText }) {
       setError('Проверьте номер телефона: нужно не меньше 10 цифр.');
       return;
     }
+    const link = String(form.get('link') || '').trim();
+    if (text.link && !isShopLink(link)) {
+      setStatus('error');
+      setError(SHOP_LINK_ERROR);
+      return;
+    }
     if (!form.get('agree')) {
       setStatus('error');
       setError('Отметьте согласие на обработку данных.');
@@ -48,7 +57,7 @@ export function DirectForm({ text = DIRECT }: { text?: FormText }) {
     const lead = new FormData();
     lead.append('name', String(form.get('name') || '').trim().slice(0, 100));
     lead.append('phone', phone);
-    lead.append('message', `${text.service}: ${String(form.get('business') || '').trim().slice(0, 500) || 'не указан'}`);
+    lead.append('message', `${text.service}: ${String(form.get('business') || '').trim().slice(0, 500) || 'не указан'}${link ? `. Ссылка: ${link}` : ''}`);
     lead.append('agreeToPolicy', 'true');
     lead.append('website', String(form.get('website') || ''));
 
@@ -97,6 +106,12 @@ export function DirectForm({ text = DIRECT }: { text?: FormText }) {
         <label className="yd-l" htmlFor="yd-business">{text.field}</label>
         <input className="yd-i" id="yd-business" name="business" />
       </div>
+      {text.link && (
+        <div>
+          <label className="yd-l" htmlFor="yd-link">{text.link}</label>
+          <input className="yd-i" id="yd-link" name="link" inputMode="url" autoCapitalize="none" autoComplete="url" maxLength={300} placeholder="t.me/vash_magazin или site.ru" required />
+        </div>
+      )}
       <label className="yd-c">
         <input type="checkbox" name="agree" />
         <span>Согласен на обработку данных по <a href="/privacy">политике конфиденциальности</a></span>

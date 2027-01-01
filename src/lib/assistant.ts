@@ -3,7 +3,7 @@ import { isOfferActive } from './offer';
 /** Знания помощника. Все ответы пишет Татьяна: менять цены, сроки и условия нужно только здесь. */
 export type TopicId =
   | 'audit' | 'price' | 'includes' | 'time' | 'pay' | 'budget' | 'support' | 'guarantee' | 'cases'
-  | 'services' | 'content' | 'creative' | 'cards' | 'cardsNeed' | 'fit' | 'fitNeed' | 'fitMonth' | 'refuse';
+  | 'services' | 'content' | 'creative' | 'cards' | 'cardsNeed' | 'fit' | 'fitNeed' | 'fitMonth' | 'fitFree' | 'refuse';
 
 export type Topic = {
   question: string;
@@ -106,6 +106,11 @@ export const TOPICS: Record<TopicId, Topic> = {
     link: { href: '/primerka', label: 'Посмотреть примеры' },
     next: ['fitNeed', 'content', 'creative'],
   },
+  fitFree: {
+    question: 'Как получить бесплатную картинку?',
+    answer: () => ['Оставьте заявку со ссылкой на ваш сайт, магазин или соцсеть и пришлите фото одной вещи в Telegram.', 'Сделаем одну картинку на модели бесплатно. Предложение для магазинов и брендов, одна картинка на магазин.'],
+    next: ['fitNeed', 'fitMonth', 'creative'],
+  },
   refuse: {
     question: 'За что вы не берётесь?',
     answer: () => ['Казино и ставки, накрутка подписчиков и лайков, товары для взрослых, кредиты и быстрый заработок.', 'С остальным пишите, обсудим.'],
@@ -115,5 +120,5 @@ export const TOPICS: Record<TopicId, Topic> = {
 
 export const START_DIRECT: TopicId[] = ['audit', 'price', 'includes', 'time', 'guarantee', 'cases', 'services'];
 export const START_CARDS: TopicId[] = ['cards', 'creative', 'cardsNeed', 'services', 'refuse'];
-export const START_FIT: TopicId[] = ['fit', 'fitMonth', 'creative', 'fitNeed', 'cards', 'services'];
+export const START_FIT: TopicId[] = ['fitFree', 'fit', 'fitMonth', 'creative', 'fitNeed', 'cards', 'services'];
 export const START_SITE: TopicId[] = ['services', 'content', 'cards', 'fit', 'creative', 'price', 'cases', 'refuse'];
