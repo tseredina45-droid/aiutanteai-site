@@ -68,7 +68,21 @@ export default function FittingPage() {
         </div>
       </div></section>
 
-      <section className="yd-s yd-soft"><div className="yd-w">
+      <section className="yd-s yd-soft"><div className="yd-w yd-audit">
+        <div>
+          <h2>Постоянный контент с вашей моделью</h2>
+          <p>Создаём лицо вашего бренда один раз. Дальше каждый месяц надеваем на него новые вещи, готовим фото и видео и сами публикуем в ваших соцсетях.</p>
+          <div className="yd-b"><a className="yd-btn" href="#form">Обсудить контент на месяц</a></div>
+        </div>
+        <ul>
+          <li><strong>Вы присылаете новинки:</strong> достаточно фото вещей</li>
+          <li><strong>Мы составляем план</strong> публикаций на месяц и согласуем его с вами</li>
+          <li><strong>Делаем фото, видео и тексты</strong> с одной и той же моделью</li>
+          <li><strong>Публикуем по плану,</strong> а вы занимаетесь магазином</li>
+        </ul>
+      </div></section>
+
+      <section className="yd-s"><div className="yd-w">
         <h2>Как проходит работа</h2>
         <ol className="yd-steps">
           <li><div><h3>Вы присылаете фото вещи</h3><p>На вешалке, манекене или человеке. Можно снять на телефон.</p></div></li>
@@ -78,12 +92,13 @@ export default function FittingPage() {
         </ol>
       </div></section>
 
-      <section className="yd-s"><div className="yd-w">
+      <section className="yd-s yd-soft"><div className="yd-w">
         <h2 style={{ marginBottom: '28px' }}>Частые вопросы</h2>
         <details><summary>Сколько это стоит?</summary><p>Зависит от числа вещей и кадров и от того, нужно ли видео. Пришлите фото, и мы назовём точную сумму до начала работы.</p></details>
         <details><summary>Какие фото нужны?</summary><p>Чёткие, спереди и сзади, при хорошем свете. Узор, вышивку и необычную ткань лучше снять крупно.</p></details>
         <details><summary>Одежда будет похожа на настоящую?</summary><p>Мы сверяем каждый кадр с вашими фото: цвет, крой, узор и детали. Перед сдачей вы тоже всё проверяете.</p></details>
         <details><summary>Поможет ли это покупателю выбрать размер?</summary><p>Фото показывает, как вещь выглядит на человеке. Размер лучше выбирать по таблице с замерами, её можно добавить на отдельный слайд.</p></details>
+        <details><summary>Можно работать с вами каждый месяц?</summary><p>Да. Модель остаётся той же, меняются вещи, места и сюжеты. Вы присылаете новинки, мы готовим и публикуем контент по согласованному плану.</p></details>
         <details><summary>Модель настоящая?</summary><p>Нет, её создаёт нейросеть. Поэтому не нужны студия, фотограф и договор с моделью.</p></details>
       </div></section>
 
