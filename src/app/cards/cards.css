@@ -30,3 +30,4 @@
 .cd-cards{grid-template-columns:repeat(4,1fr);gap:20px}
 .cd-cards img{aspect-ratio:3/4}
 @media(max-width:820px){.cd-tall.cd-cards figure:last-child{grid-column:auto}}
+@media(max-width:820px){.cd-works.cd-cards{grid-template-columns:1fr 1fr;gap:20px 14px;max-width:none}}
