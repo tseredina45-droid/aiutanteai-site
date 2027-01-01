@@ -15,9 +15,7 @@
 .cd-wide figcaption{margin-top:12px}
 .cd-wide strong{display:block;color:var(--ink);font-size:19px}
 .yd.cd h2.cd-next{margin-top:72px}
-.cd-four{grid-template-columns:repeat(4,1fr);gap:20px}
-@media(max-width:820px){.cd-tall{grid-template-columns:1fr 1fr;gap:20px 14px;max-width:none}.cd-tall:not(.cd-four) figure:last-child{grid-column:1/-1}.cd-tall figcaption{font-size:15px;line-height:1.4}.cd-tall strong{font-size:17px}.yd.cd h2.cd-next{margin-top:52px}}
-.cd-four img{aspect-ratio:9/16}
+@media(max-width:820px){.cd-tall{grid-template-columns:1fr 1fr;gap:20px 14px;max-width:none}.cd-tall figure:last-child{grid-column:1/-1}.cd-tall figcaption{font-size:15px;line-height:1.4}.cd-tall strong{font-size:17px}.yd.cd h2.cd-next{margin-top:52px}}
 .cd-prices{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
 .cd-prices>div{border:1px solid var(--line);border-radius:16px;padding:26px 24px}
 .cd-prices>div:first-child{border:2px solid #0f7a3d}
@@ -26,3 +24,5 @@
 .cd .cd-prices>div:first-child .cd-sum{color:#0f7a3d}
 .cd-prices .yd-b{margin-top:20px}
 @media(max-width:820px){.cd-prices{grid-template-columns:1fr;gap:16px}}
+.cd-suit img{aspect-ratio:9/16}
+@media(max-width:820px){.cd-suit figure:last-child img{aspect-ratio:4/5;object-position:50% 45%}}

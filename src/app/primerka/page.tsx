@@ -49,10 +49,9 @@ export default function FittingPage() {
           <figure><img src="/images/works/dress-look.webp" width={800} height={1200} loading="lazy" alt="Модель в платье на набережной" /><figcaption><strong>Готовый образ</strong>Платье на модели у моря</figcaption></figure>
         </div>
         <figure className="cd-wide"><video src="/images/works/dress-video.mp4" poster="/images/works/dress-video.webp" controls playsInline preload="none" aria-label="Видео с моделью в платье" /><figcaption><strong>Видео</strong>Видно, как вещь двигается при ходьбе</figcaption></figure>
-        <h2 className="cd-next">Один костюм: два готовых образа</h2>
-        <div className="cd-works cd-tall cd-four">
-          <figure><img src="/images/works/suit-source.webp" width={759} height={1350} loading="lazy" alt="Исходное фото чёрного жакета и юбки" /><figcaption><strong>Фото товара</strong>Жакет, юбка и аксессуары</figcaption></figure>
-          <figure><img src="/images/works/suit-model.webp" width={759} height={1350} loading="lazy" alt="Модель, созданная нейросетью: портрет, вид спереди и сбоку" /><figcaption><strong>Модель</strong>Другая внешность и фигура</figcaption></figure>
+        <h2 className="cd-next">Одна модель: два образа в костюме</h2>
+        <div className="cd-works cd-tall cd-suit">
+          <figure><img src="/images/works/suit-model.webp" width={759} height={1350} loading="lazy" alt="Модель, созданная нейросетью: портрет, вид спереди и сбоку" /><figcaption><strong>Модель</strong>Создали нейросетью</figcaption></figure>
           <figure><img src="/images/works/suit-look.webp" width={760} height={1350} loading="lazy" alt="Модель в чёрном жакете и многослойной юбке в холле" /><figcaption><strong>Образ в полный рост</strong>Вышивка и пуговицы на месте</figcaption></figure>
           <figure><img src="/images/works/suit-sofa.webp" width={759} height={1350} loading="lazy" alt="Та же модель в том же костюме на диване" /><figcaption><strong>Кадр для соцсетей</strong>Та же модель, другая поза</figcaption></figure>
         </div>
