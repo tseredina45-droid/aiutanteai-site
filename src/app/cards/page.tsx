@@ -46,8 +46,16 @@ export default function CardsPage() {
           <figure><img src="/images/works/card-tea-scene.webp" width={800} height={800} loading="lazy" alt="Чайный сервиз «Осень» на столе у окна" /><figcaption><strong>Сцена</strong>Товар в красивой обстановке</figcaption></figure>
           <figure><video src="/images/works/perfume-video.mp4" poster="/images/works/perfume-video.webp" controls playsInline preload="none" aria-label="Рекламный ролик духов" /><figcaption><strong>Ролик</strong>Короткое видео о товаре</figcaption></figure>
         </div>
+        <h2 className="cd-next">Один товар, четыре кадра</h2>
+        <p className="cd-lead">Такой набор отвечает на главные вопросы покупателя: как выглядит, чем полезен и как смотрится в жизни.</p>
+        <div className="cd-works cd-tall cd-cards">
+          <figure><img src="/images/works/set-white.webp" width={900} height={1200} loading="lazy" alt="Зелёная термокружка на белом фоне" /><figcaption><strong>На белом фоне</strong>Товар без лишнего</figcaption></figure>
+          <figure><img src="/images/works/set-info.webp" width={900} height={1200} loading="lazy" alt="Инфографика с преимуществами термокружки" /><figcaption><strong>Инфографика</strong>Коротко о преимуществах</figcaption></figure>
+          <figure><img src="/images/works/set-person.webp" width={900} height={1200} loading="lazy" alt="Женщина с термокружкой на осенней улице" /><figcaption><strong>С человеком</strong>Понятен размер</figcaption></figure>
+          <figure><img src="/images/works/set-interior.webp" width={900} height={1200} loading="lazy" alt="Термокружка на кухне рядом с круассаном" /><figcaption><strong>В интерьере</strong>Товар в жизни</figcaption></figure>
+        </div>
         <h2 className="cd-next">Разным товарам нужен разный стиль</h2>
-        <p className="cd-lead">Примеры мы сделали на придуманных товарах, чтобы показать оформление.</p>
+        <p className="cd-lead">Эти карточки и набор с термокружкой мы сделали на придуманных товарах, чтобы показать оформление.</p>
         <div className="cd-works cd-tall cd-cards">
           <figure><img src="/images/works/card-mug.webp" width={900} height={1200} loading="lazy" alt="Карточка термокружки на фоне гор" /><figcaption><strong>Для дома и поездок</strong>Термокружка</figcaption></figure>
           <figure><img src="/images/works/card-cream.webp" width={900} height={1200} loading="lazy" alt="Карточка крема для лица с абрикосами" /><figcaption><strong>Косметика</strong>Крем для лица</figcaption></figure>
