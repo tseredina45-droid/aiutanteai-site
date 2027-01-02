@@ -7,27 +7,27 @@ import { useI18n } from '@/i18n';
 const TEXT = {
   ru: {
     title: 'Наши работы',
-    dress: { title: 'Платье: от модели до видео', text: 'Создали модель, надели на неё платье и сделали ролик на набережной. Без студии, съёмки и поездки.' },
+    dress: { title: 'Платье: от фото товара до видео', text: 'Создали модель, надели на неё платье и сделали ролик на набережной. Без студии, съёмки и поездки.' },
     clips: { title: 'Рекламные ролики', text: 'Парфюм, мода и косметика. Сюжет, персонажей, монтаж и звук сделали без съёмок.' },
     avatar: { title: 'Аватар и фотосессия по портрету', text: 'По обычному портрету сделали серию образов и говорящее видео. Ехать в студию и вставать перед камерой не нужно.' },
     cards: { title: 'Карточки и визуалы для товара', text: 'Инфографика для маркетплейса и атмосферные кадры для соцсетей.' },
-    cap: { fashion: 'Мода, 13 секунд', portrait: 'Портрет', looks: 'Фотосессия', avatar: 'Говорящий аватар, 20 секунд', card: 'Карточка с инфографикой', scene: 'Кадр для соцсетей', sheet: '1. Модель', look: '2. Образ', video: '3. Видео', cosmetics: 'Косметика, 16 секунд', perfume: 'Парфюм, 32 секунды' },
+    cap: { fashion: 'Мода, 13 секунд', portrait: 'Портрет', looks: 'Фотосессия', avatar: 'Говорящий аватар, 20 секунд', card: 'Карточка с инфографикой', scene: 'Кадр для соцсетей', dress: '1. Фото товара', sheet: '2. Модель', look: '3. Образ', video: '4. Видео', cosmetics: 'Косметика, 16 секунд', perfume: 'Парфюм, 32 секунды' },
   },
   it: {
     title: 'I nostri lavori',
-    dress: { title: 'Abito: dalla modella al video', text: 'Abbiamo creato la modella, le abbiamo fatto indossare l’abito e realizzato un video sul lungomare. Senza studio, set o viaggi.' },
+    dress: { title: 'Abito: dalla foto prodotto al video', text: 'Abbiamo creato la modella, le abbiamo fatto indossare l’abito e realizzato un video sul lungomare. Senza studio, set o viaggi.' },
     clips: { title: 'Video pubblicitari', text: 'Profumo, moda e cosmetica. Storia, personaggi, montaggio e audio senza riprese.' },
     avatar: { title: 'Avatar e servizio fotografico da un ritratto', text: 'Da un semplice ritratto abbiamo creato una serie di look e un video parlante. Niente studio, niente telecamera.' },
     cards: { title: 'Schede e immagini prodotto', text: 'Infografiche per i marketplace e scene d’atmosfera per i social.' },
-    cap: { fashion: 'Moda, 13 secondi', portrait: 'Ritratto', looks: 'Servizio fotografico', avatar: 'Avatar parlante, 20 secondi', card: 'Scheda con infografica', scene: 'Immagine per i social', sheet: '1. Modella', look: '2. Look', video: '3. Video', cosmetics: 'Cosmetici, 16 secondi', perfume: 'Profumo, 32 secondi' },
+    cap: { fashion: 'Moda, 13 secondi', portrait: 'Ritratto', looks: 'Servizio fotografico', avatar: 'Avatar parlante, 20 secondi', card: 'Scheda con infografica', scene: 'Immagine per i social', dress: '1. Foto prodotto', sheet: '2. Modella', look: '3. Look', video: '4. Video', cosmetics: 'Cosmetici, 16 secondi', perfume: 'Profumo, 32 secondi' },
   },
   en: {
     title: 'Our work',
-    dress: { title: 'Dress: from model to video', text: 'We created the model, dressed her and made a seafront video. No studio, shoot or travel.' },
+    dress: { title: 'Dress: from product photo to video', text: 'We created the model, dressed her and made a seafront video. No studio, shoot or travel.' },
     clips: { title: 'Advertising videos', text: 'Perfume, fashion and cosmetics. Story, characters, editing and sound, with no filming.' },
     avatar: { title: 'Avatar and photo shoot from a portrait', text: 'From an ordinary portrait we made a series of looks and a talking video. No studio, no camera.' },
     cards: { title: 'Product cards and visuals', text: 'Infographics for marketplaces and atmospheric shots for social media.' },
-    cap: { fashion: 'Fashion, 13 seconds', portrait: 'Portrait', looks: 'Photo shoot', avatar: 'Talking avatar, 20 seconds', card: 'Infographic card', scene: 'Social media visual', sheet: '1. Model', look: '2. Look', video: '3. Video', cosmetics: 'Cosmetics, 16 seconds', perfume: 'Perfume, 32 seconds' },
+    cap: { fashion: 'Fashion, 13 seconds', portrait: 'Portrait', looks: 'Photo shoot', avatar: 'Talking avatar, 20 seconds', card: 'Infographic card', scene: 'Social media visual', dress: '1. Product photo', sheet: '2. Model', look: '3. Look', video: '4. Video', cosmetics: 'Cosmetics, 16 seconds', perfume: 'Perfume, 32 seconds' },
   },
 };
 
@@ -104,9 +104,12 @@ export function WorksSection() {
 
       <div className="mt-12 pt-10 border-t border-slate-200 space-y-6">
         <Title {...t.dress} />
-        <div className="grid grid-cols-2 gap-4 md:gap-6 max-w-3xl">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+          <Shot src="/images/works/dress-source.webp" w={640} h={960} caption={t.cap.dress} />
           <Shot src="/images/works/model.webp" w={640} h={960} caption={t.cap.sheet} />
-          <Shot src="/images/works/dress-look.webp" w={800} h={1200} caption={t.cap.look} />
+          <div className="col-span-2 md:col-span-1">
+            <Shot src="/images/works/dress-look.webp" w={800} h={1200} caption={t.cap.look} />
+          </div>
         </div>
         <Clip name="dress-video" w={1280} h={720} caption={t.cap.video} />
       </div>
