@@ -31,3 +31,6 @@
 .cd-cards img{aspect-ratio:3/4}
 @media(max-width:820px){.cd-tall.cd-cards figure:last-child{grid-column:auto}}
 @media(max-width:820px){.cd-works.cd-cards{grid-template-columns:1fr 1fr;gap:20px 14px;max-width:none}}
+.yd.cd .yd-hero p.cd-fast{display:inline-block;background:#0f7a3d;color:#fff;font-size:34px;font-weight:800;line-height:1.15;border-radius:12px;padding:14px 22px;margin-top:24px}
+.yd.cd .yd-hero p.cd-own{color:var(--ink);font-weight:700;font-size:23px;line-height:1.35;margin-top:20px}
+@media(max-width:600px){.yd.cd .yd-hero p.cd-fast{font-size:25px;padding:12px 16px}.yd.cd .yd-hero p.cd-own{font-size:20px}}
