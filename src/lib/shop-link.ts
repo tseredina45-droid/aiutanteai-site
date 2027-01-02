@@ -1,4 +1,4 @@
-const SOCIAL = /^(www\.|m\.)?(instagram|vk|ok|facebook|tiktok|youtube|pinterest|threads)\.(com|ru|net)$|^(t\.me|telegram\.me|wildberries\.ru|www\.wildberries\.ru|ozon\.ru|www\.ozon\.ru)$/i;
+const SOCIAL = /^(www\.|m\.)?(instagram|vk|ok|facebook|tiktok|youtube|pinterest|threads)\.(com|ru|net)$|^(t\.me|telegram\.me|wildberries\.ru|www\.wildberries\.ru|ozon\.ru|www\.ozon\.ru|(www\.)?(amazon|ebay)\.(it|com)|(www\.)?etsy\.com)$/i;
 
 /** Похоже ли на ссылку на магазин: сайт, страница в соцсети или @имя. Голый адрес соцсети без страницы не подходит */
 export function isShopLink(value: string) {

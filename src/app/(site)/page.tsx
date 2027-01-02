@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { HeroSection } from '@/components/sections/hero';
 import { BusinessNichesSection } from '@/components/sections/business-niches';
+import { NewServicesSection } from '@/components/sections/new-services';
 import { ServicesSection } from '@/components/sections/services';
 import { WorksSection } from '@/components/sections/works';
 import { VideoProductionSection } from '@/components/sections/video-production-section';
@@ -47,6 +48,9 @@ export default function HomePage() {
 
         {/* 3-7. Основные блоки сайта */}
         <div className="max-w-6xl mx-auto w-full px-3 sm:px-6 lg:px-8 flex flex-col gap-6 sm:gap-12 md:gap-14">
+          {/* Примерка и карточки товара */}
+          <NewServicesSection />
+
           {/* 3. 4 ключевых решения агентства */}
           <ServicesSection />
 

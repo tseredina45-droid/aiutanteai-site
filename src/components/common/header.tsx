@@ -14,25 +14,28 @@ import {
 import { ContactForm } from '@/components/forms/contact-form';
 import { Logo } from '@/components/common/logo';
 import { LanguageSwitcher } from '@/components/common/language-switcher';
+import { SERVICE_PAGES } from '@/lib/ru-pages';
 import { useI18n } from '@/i18n';
 
 export function Header() {
   const [isModalOpen, setIsModalOpen] = React.useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
   const pathname = usePathname();
-  const { t } = useI18n();
+  const { t, language } = useI18n();
+  const pages = SERVICE_PAGES[language];
+  const cardsLabel = language === 'it' ? 'Foto prodotto' : 'Карточки';
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/80 bg-white/90 backdrop-blur-xl transition-all px-3 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto flex h-16 sm:h-20 items-center justify-between gap-2">
+      <div className="max-w-7xl mx-auto flex h-16 sm:h-20 items-center justify-between gap-2">
         {/* Логотип */}
         <Logo />
 
         {/* Навигация (Десктоп) */}
-        <nav className="hidden md:flex items-center gap-1 lg:gap-2">
+        <nav className="hidden xl:flex items-center gap-0.5">
           <Link
             href="/"
-            className={`px-3 lg:px-4 py-2 rounded-xl text-xs lg:text-sm font-semibold transition-all duration-200 ${
+            className={`whitespace-nowrap px-2.5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 ${
               pathname === '/'
                 ? 'bg-blue-50 text-[#0171fe] border border-blue-200/90 shadow-sm font-bold'
                 : 'text-[#03103b]/85 hover:text-[#0171fe] hover:bg-slate-100/80 border border-transparent'
@@ -43,7 +46,7 @@ export function Header() {
 
           <Link
             href="/seller"
-            className={`px-3 lg:px-4 py-2 rounded-xl text-xs lg:text-sm font-semibold transition-all duration-200 ${
+            className={`whitespace-nowrap px-2.5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 ${
               pathname === '/seller'
                 ? 'bg-blue-50 text-[#0171fe] border border-blue-200/90 shadow-sm font-bold'
                 : 'text-[#03103b]/85 hover:text-[#0171fe] hover:bg-slate-100/80 border border-transparent'
@@ -54,7 +57,7 @@ export function Header() {
 
           <Link
             href="/traffic"
-            className={`px-3 lg:px-4 py-2 rounded-xl text-xs lg:text-sm font-semibold transition-all duration-200 ${
+            className={`whitespace-nowrap px-2.5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 ${
               pathname === '/traffic'
                 ? 'bg-blue-50 text-[#0171fe] border border-blue-200/90 shadow-sm font-bold'
                 : 'text-[#03103b]/85 hover:text-[#0171fe] hover:bg-slate-100/80 border border-transparent'
@@ -65,7 +68,7 @@ export function Header() {
 
           <Link
             href="/content"
-            className={`px-3 lg:px-4 py-2 rounded-xl text-xs lg:text-sm font-semibold transition-all duration-200 ${
+            className={`whitespace-nowrap px-2.5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 ${
               pathname === '/content' || pathname === '/video'
                 ? 'bg-blue-50 text-[#0171fe] border border-blue-200/90 shadow-sm font-bold'
                 : 'text-[#03103b]/85 hover:text-[#0171fe] hover:bg-slate-100/80 border border-transparent'
@@ -74,10 +77,23 @@ export function Header() {
             {t.nav.content}
           </Link>
 
+          {pages.cards && (
           <Link
-            href="/try-on"
-            className={`px-3 lg:px-4 py-2 rounded-xl text-xs lg:text-sm font-semibold transition-all duration-200 ${
-              pathname === '/try-on'
+            href={pages.cards}
+            className={`whitespace-nowrap px-2.5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 ${
+              pathname === pages.cards
+                ? 'bg-blue-50 text-[#0171fe] border border-blue-200/90 shadow-sm font-bold'
+                : 'text-[#03103b]/85 hover:text-[#0171fe] hover:bg-slate-100/80 border border-transparent'
+            }`}
+          >
+            {cardsLabel}
+          </Link>
+          )}
+
+          <Link
+            href={pages.fit}
+            className={`whitespace-nowrap px-2.5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 ${
+              pathname === pages.fit
                 ? 'bg-blue-50 text-[#0171fe] border border-blue-200/90 shadow-sm font-bold'
                 : 'text-[#03103b]/85 hover:text-[#0171fe] hover:bg-slate-100/80 border border-transparent'
             }`}
@@ -87,7 +103,7 @@ export function Header() {
 
           <Link
             href="/solutions"
-            className={`px-3 lg:px-4 py-2 rounded-xl text-xs lg:text-sm font-semibold transition-all duration-200 ${
+            className={`whitespace-nowrap px-2.5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 ${
               pathname.startsWith('/solutions')
                 ? 'bg-blue-50 text-[#0171fe] border border-blue-200/90 shadow-sm font-bold'
                 : 'text-[#03103b]/85 hover:text-[#0171fe] hover:bg-slate-100/80 border border-transparent'
@@ -100,7 +116,7 @@ export function Header() {
         {/* Правый блок: Переключатель языков + Кнопка Получить демо-версию + мобильный бургер */}
         <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           {/* Переключатель языков (RU / IT / EN) - отображается только на десктопе */}
-          <LanguageSwitcher className="hidden md:inline-block" />
+          <LanguageSwitcher className="hidden xl:inline-block" />
 
           {/* Кнопка на экранах от sm и выше */}
           <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
@@ -125,7 +141,7 @@ export function Header() {
           {/* Кнопка мобильного меню */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-slate-100 hover:bg-slate-200 text-[#03103b] transition-colors cursor-pointer shrink-0"
+            className="xl:hidden flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-slate-100 hover:bg-slate-200 text-[#03103b] transition-colors cursor-pointer shrink-0"
             aria-label="Переключить меню"
           >
             {isMobileMenuOpen ? <X className="h-4 w-4 sm:h-5 sm:w-5" /> : <Menu className="h-4 w-4 sm:h-5 sm:w-5" />}
@@ -135,7 +151,7 @@ export function Header() {
 
       {/* Выпадающее мобильное меню */}
       {isMobileMenuOpen && (
-        <div className="md:hidden border-b border-border bg-white px-4 py-4 shadow-xl space-y-4 animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="xl:hidden border-b border-border bg-white px-4 py-4 shadow-xl space-y-4 animate-in fade-in slide-in-from-top-2 duration-200">
           {/* Кнопка действия в мобильном меню */}
           <button
             onClick={() => {
@@ -192,11 +208,24 @@ export function Header() {
               <span className="text-xs text-muted-foreground">→</span>
             </Link>
 
+            {pages.cards && (
             <Link
-              href="/try-on"
+              href={pages.cards}
               onClick={() => setIsMobileMenuOpen(false)}
               className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-colors ${
-                pathname === '/try-on' ? 'bg-blue-50 text-[#0171fe] font-bold border border-blue-200' : 'text-[#03103b] hover:bg-slate-50'
+                pathname === pages.cards ? 'bg-blue-50 text-[#0171fe] font-bold border border-blue-200' : 'text-[#03103b] hover:bg-slate-50'
+              }`}
+            >
+              <span>{cardsLabel}</span>
+              <span className="text-xs text-muted-foreground">→</span>
+            </Link>
+            )}
+
+            <Link
+              href={pages.fit}
+              onClick={() => setIsMobileMenuOpen(false)}
+              className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-colors ${
+                pathname === pages.fit ? 'bg-blue-50 text-[#0171fe] font-bold border border-blue-200' : 'text-[#03103b] hover:bg-slate-50'
               }`}
             >
               <span>{t.nav.tryOn}</span>

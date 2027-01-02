@@ -7,7 +7,7 @@ import { useI18n } from '@/i18n';
 import { submitLeadAction } from '@/server/actions/leads';
 import { isShopLink, SHOP_LINK_ERROR } from '@/lib/shop-link';
 import { reachGoal } from '@/components/common/metrika';
-import { isRuPage } from '@/lib/ru-pages';
+import { isItPage, isRuPage } from '@/lib/ru-pages';
 import { START_CARDS, START_DIRECT, START_FIT, START_SITE, TOPICS, TopicId } from '@/lib/assistant';
 
 type Message = { from: 'bot' | 'client'; lines: string[]; link?: { href: string; label: string } };
@@ -61,7 +61,7 @@ export function Assistant() {
   }
 
   // Ответы пока только на русском
-  if (language !== 'ru' && !ruPage) return null;
+  if (isItPage(pathname) || (language !== 'ru' && !ruPage)) return null;
 
   const ask = (id: TopicId) => {
     const topic = TOPICS[id];

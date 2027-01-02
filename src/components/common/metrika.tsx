@@ -1,6 +1,6 @@
 'use client';
 
-import { isRuPage } from '@/lib/ru-pages';
+import { isItPage, isRuPage } from '@/lib/ru-pages';
 import * as React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -95,8 +95,8 @@ export function Metrika() {
   };
 
   if (bar === 'none') return null;
-  // Рекламные страницы только на русском
-  const t = TEXT[isRuPage(pathname) ? 'ru' : language];
+  // Рекламные страницы на одном языке
+  const t = TEXT[isRuPage(pathname) ? 'ru' : isItPage(pathname) ? 'it' : language];
   const button = 'h-10 px-4 rounded-lg border text-sm font-bold cursor-pointer';
   return (
     <div
