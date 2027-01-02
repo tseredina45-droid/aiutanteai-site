@@ -8,7 +8,7 @@ import '../../cards/cards.css';
 export const metadata: Metadata = {
   ...constructMetadata({
     title: 'Immagini prodotto per Amazon ed eBay',
-    description: 'Set di immagini prodotto per Amazon ed eBay in 24 ore. Niente modelli pronti: creiamo tutto sul tuo prodotto e sul tuo stile.',
+    description: 'Set di 4 immagini prodotto per Amazon ed eBay in 24 ore a 30 €. Niente modelli pronti: creiamo tutto sul tuo prodotto e sul tuo stile.',
     path: '/it/schede-prodotto',
   }),
   alternates: { canonical: '/it/schede-prodotto', languages: { 'it-IT': '/it/schede-prodotto', 'ru-RU': '/cards' } },
@@ -18,10 +18,10 @@ const FORM = {
   lang: 'it' as const,
   service: 'Италия, карточки товара. Товар',
   field: 'Il tuo prodotto o il link',
-  button: 'Chiedi il prezzo',
-  hello: 'Ciao! Ho lasciato una richiesta per le immagini prodotto. Il mio prodotto: ',
+  button: 'Ordina il set',
+  hello: 'Ciao! Vorrei un set di immagini prodotto. Il mio prodotto: ',
   role: 'di Aiutante AI',
-  next: 'Per avere prima il prezzo, mandami le foto del prodotto o il link:',
+  next: 'Per iniziare, mandami le foto del prodotto o il link:',
 };
 
 /* eslint-disable @next/next/no-img-element */
@@ -36,10 +36,10 @@ export default function SchedeProdottoPage() {
       <section className="yd-hero"><div className="yd-w cd-hero">
         <div>
           <h1>Immagini prodotto per Amazon ed&nbsp;eBay</h1>
-          <p className="cd-fast">Il tuo set in&nbsp;24&nbsp;ore</p>
+          <p className="cd-fast">4 immagini in&nbsp;24&nbsp;ore a&nbsp;30&nbsp;€</p>
           <p className="cd-own">Niente modelli pronti: creiamo le immagini sul tuo prodotto e nel tuo stile.</p>
           <p>Non devi perdere tempo e soldi in tentativi, cercare un freelance e controllare il suo lavoro.</p>
-          <div className="yd-b"><a className="yd-btn" href="#form">Chiedi il prezzo</a><a className="yd-btn yd-alt" href="#works">Guarda gli esempi</a></div>
+          <div className="yd-b"><a className="yd-btn" href="#form">Ordina il set</a><a className="yd-btn yd-alt" href="#works">Guarda gli esempi</a></div>
           <p className="yd-note">Il set comprende 4 immagini di un prodotto. Le 24 ore partono quando abbiamo foto, dati del prodotto e pagamento.</p>
         </div>
         <img className="cd-main" src="/images/works/it-card-cream.webp" width={900} height={1200} alt="Immagine di una crema viso con albicocche" />
@@ -71,7 +71,7 @@ export default function SchedeProdottoPage() {
           <div><h3>Infografica</h3><p>Misure, materiali, contenuto e risposte alle domande prima dell’acquisto.</p></div>
           <div><h3>Scene con il prodotto</h3><p>Il prodotto in casa, in tavola, all’aperto o in un’atmosfera di festa.</p></div>
           <div><h3>Abiti sulla modella</h3><p>Creiamo una modella per il tuo brand. <a href="/it/prova-abiti">Guarda un esempio</a></p></div>
-          <div><h3>Video del prodotto</h3><p>Un video breve per la scheda e per i social.</p></div>
+          <div><h3>Video del prodotto</h3><p>Un video breve per la scheda e per i social, con preventivo sulla tua idea.</p></div>
           <div><h3>Stile unico</h3><p>Più prodotti con la stessa grafica, così il negozio si riconosce.</p></div>
         </div>
       </div></section>
@@ -80,7 +80,7 @@ export default function SchedeProdottoPage() {
         <h2>Come lavoriamo</h2>
         <ol className="yd-steps">
           <li><div><h3>Ci mandi il prodotto</h3><p>Bastano foto nitide fatte col telefono o il link al prodotto.</p></div></li>
-          <li><div><h3>Ti diciamo il prezzo</h3><p>Prima di iniziare sai cosa comprende il set e quanto costa.</p></div></li>
+          <li><div><h3>Confermiamo il set</h3><p>4 immagini di un prodotto costano 30 €. Se vuoi un video, ti diciamo prima il prezzo.</p></div></li>
           <li><div><h3>Creiamo il set in 24 ore</h3><p>Scegliamo colori, caratteri e scene per il tuo brand. Controlliamo che forma, colore e scritte siano come sul prodotto vero.</p></div></li>
           <li><div><h3>Controlli e scarichi</h3><p>Ricevi i file pronti da caricare nel tuo account venditore.</p></div></li>
         </ol>
@@ -88,7 +88,7 @@ export default function SchedeProdottoPage() {
 
       <section className="yd-s"><div className="yd-w">
         <h2 style={{ marginBottom: '28px' }}>Domande frequenti</h2>
-        <details><summary>Quanto costa?</summary><p>Dipende dal numero di immagini, dalle scene e dal video. Mandaci il prodotto e ti diamo il prezzo esatto prima di iniziare.</p></details>
+        <details><summary>Quanto costa?</summary><p>Il set di 4 immagini di un prodotto costa 30 €. Il prezzo del video dipende da cosa deve mostrare: raccontaci l’idea e ti facciamo un preventivo.</p></details>
         <details><summary>Davvero in 24 ore?</summary><p>Sì, il set di 4 immagini di un prodotto è pronto in 24 ore. Contiamo da quando abbiamo foto, dati del prodotto e pagamento. Per molti prodotti o per un video ti diciamo prima i tempi.</p></details>
         <details><summary>Usate modelli pronti?</summary><p>No. Creiamo ogni set da zero per il tuo prodotto, i tuoi clienti e il tuo negozio. Se hai logo, colori o esempi che ti piacciono, mandaceli con le foto.</p></details>
         <details><summary>Che foto servono?</summary><p>Foto nitide, con buona luce, da più lati. Se ci sono scritte o disegni, fotografali da vicino.</p></details>
@@ -99,8 +99,8 @@ export default function SchedeProdottoPage() {
 
       <section className="yd-s yd-end" id="form"><div className="yd-w">
         <div>
-          <h2>Chiedi il prezzo del tuo set</h2>
-          <p>Scrivi cosa vendi o incolla il link al prodotto. Ti diciamo il prezzo e prepariamo il set in 24 ore.</p>
+          <h2>Ordina il tuo set a 30 €</h2>
+          <p>Scrivi cosa vendi o incolla il link al prodotto. Ti contattiamo e prepariamo le 4 immagini in 24 ore.</p>
           <div className="yd-b"><a className="yd-btn yd-alt" href={SITE_CONFIG.messengers.whatsapp} target="_blank" rel="noopener noreferrer">Manda le foto su WhatsApp</a></div>
         </div>
         <DirectForm text={FORM} />

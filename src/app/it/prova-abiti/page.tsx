@@ -92,7 +92,7 @@ export default function ProvaAbitiPage() {
         <h2>Inizia con una sola immagine</h2>
         <div className="cd-prices">
           <div><h3>Prima immagine</h3><p className="cd-sum">Gratis</p><p>Un tuo capo sulla modella. Serve il link al negozio o al profilo social.</p><div className="yd-b"><a className="yd-btn" href="#form">Ricevi l’immagine</a></div></div>
-          <div><h3>Prova sulle novità</h3><p className="cd-sum">Su preventivo</p><p>3 capi, 9 foto e un video breve per catalogo e social.</p></div>
+          <div><h3>Prova sulle novità</h3><p className="cd-sum">100 €</p><p>3 capi, 9 foto e un video breve per catalogo e social.</p></div>
           <div><h3>Contenuti del mese</h3><p className="cd-sum">Su preventivo</p><p>8 pubblicazioni con la tua modella, di cui 2 video. Testi e pubblicazione inclusi.</p></div>
         </div>
       </div></section>
@@ -110,7 +110,7 @@ export default function ProvaAbitiPage() {
       <section className="yd-s"><div className="yd-w">
         <h2 style={{ marginBottom: '28px' }}>Domande frequenti</h2>
         <details><summary>Cosa serve per l’immagine gratuita?</summary><p>Il link al tuo sito, negozio o profilo social e la foto di un capo. L’immagine è pronta 24 ore dopo aver ricevuto tutto. Ne facciamo una per negozio e non sei obbligato a ordinare altro.</p></details>
-        <details><summary>Quanto costa?</summary><p>La prima immagine è gratis. Per la prova, i contenuti del mese e i cataloghi ti diamo il prezzo prima di iniziare.</p></details>
+        <details><summary>Quanto costa?</summary><p>La prima immagine è gratis. 3 capi, 9 foto e un video breve costano 100 €. Per altri video, contenuti del mese e cataloghi ti facciamo un preventivo.</p></details>
         <details><summary>Usate modelli pronti?</summary><p>No. Scegliamo modella, luogo e atmosfera per i tuoi capi e le tue clienti. Se hai esempi che ti piacciono, mandaceli con le foto.</p></details>
         <details><summary>Che foto servono?</summary><p>Nitide, davanti e dietro, con buona luce. Fantasie, ricami e tessuti particolari vanno fotografati da vicino.</p></details>
         <details><summary>L’abito sarà come quello vero?</summary><p>Confrontiamo ogni immagine con le tue foto: colore, taglio, fantasia e dettagli. Prima della consegna controlli anche tu.</p></details>

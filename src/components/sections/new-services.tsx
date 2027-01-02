@@ -12,7 +12,7 @@ const TEXT = {
   },
   it: {
     fit: { title: 'I tuoi abiti sulla modella', text: 'Mandaci la foto di un capo e lo mostriamo indossato. Prima immagine gratis, in 24 ore.', button: 'Guarda gli abiti', image: '/images/works/suit-look.webp' },
-    cards: { title: 'Immagini prodotto', text: 'Un set per Amazon ed eBay in 24 ore. Niente modelli pronti: tutto nel tuo stile.', button: 'Guarda le immagini', image: '/images/works/it-card-cream.webp' },
+    cards: { title: 'Immagini prodotto', text: '4 immagini per Amazon ed eBay in 24 ore a 30 €. Niente modelli pronti: tutto nel tuo stile.', button: 'Guarda le immagini', image: '/images/works/it-card-cream.webp' },
   },
 };
 
