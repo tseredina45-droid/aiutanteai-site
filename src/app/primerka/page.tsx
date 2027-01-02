@@ -44,9 +44,8 @@ export default function FittingPage() {
       </div></section>
 
       <section className="yd-s" id="works"><div className="yd-w">
-        <h2>Одно платье: от фото товара до видео</h2>
-        <div className="cd-works cd-tall">
-          <figure><img src="/images/works/dress-source.webp" width={640} height={960} loading="lazy" alt="Исходное фото платья" /><figcaption><strong>Фото товара</strong>То, что было в начале</figcaption></figure>
+        <h2>Одно платье: от модели до видео</h2>
+        <div className="cd-works cd-tall cd-two">
           <figure><img src="/images/works/model.webp" width={640} height={960} loading="lazy" alt="Модель, созданная нейросетью" /><figcaption><strong>Модель</strong>Создали нейросетью</figcaption></figure>
           <figure><img src="/images/works/dress-look.webp" width={800} height={1200} loading="lazy" alt="Модель в платье на набережной" /><figcaption><strong>Готовый образ</strong>Платье на модели у моря</figcaption></figure>
         </div>

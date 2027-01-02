@@ -47,9 +47,8 @@ export default function ProvaAbitiPage() {
       </div></section>
 
       <section className="yd-s" id="works"><div className="yd-w">
-        <h2>Un abito: dalla foto al video</h2>
-        <div className="cd-works cd-tall">
-          <figure><img src="/images/works/dress-source.webp" width={640} height={960} loading="lazy" alt="Foto di partenza dell’abito" /><figcaption><strong>Foto del capo</strong>Il punto di partenza</figcaption></figure>
+        <h2>Un abito: dalla modella al video</h2>
+        <div className="cd-works cd-tall cd-two">
           <figure><img src="/images/works/model.webp" width={640} height={960} loading="lazy" alt="Modella creata con l’AI" /><figcaption><strong>Modella</strong>Creata con l’AI</figcaption></figure>
           <figure><img src="/images/works/dress-look.webp" width={800} height={1200} loading="lazy" alt="Modella in abito sul lungomare" /><figcaption><strong>Look finito</strong>L’abito indossato, al mare</figcaption></figure>
         </div>
