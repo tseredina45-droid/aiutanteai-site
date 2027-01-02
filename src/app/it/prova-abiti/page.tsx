@@ -116,6 +116,7 @@ export default function ProvaAbitiPage() {
         <details><summary>L’abito sarà come quello vero?</summary><p>Confrontiamo ogni immagine con le tue foto: colore, taglio, fantasia e dettagli. Prima della consegna controlli anche tu.</p></details>
         <details><summary>Aiuta a scegliere la taglia?</summary><p>La foto mostra come sta il capo su una persona. Per la taglia serve la tabella misure, che possiamo aggiungere in un’immagine a parte.</p></details>
         <details><summary>Si può lavorare insieme ogni mese?</summary><p>Sì. La modella resta la stessa, cambiano capi, luoghi e storie. Tu mandi le novità, noi prepariamo e pubblichiamo secondo il piano.</p></details>
+        <details><summary>Si può offrire la prova online ai clienti del mio negozio?</summary><p>Sì, configuriamo il servizio su richiesta: il cliente manda una sua foto e si vede con il tuo capo addosso. Scrivici dove vendi e ti diciamo prezzo e tempi.</p></details>
         <details><summary>La modella è una persona vera?</summary><p>No, è creata con l’AI. Per questo non servono studio, fotografo e contratto con la modella.</p></details>
       </div></section>
 
